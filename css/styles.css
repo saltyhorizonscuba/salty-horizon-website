@@ -1129,3 +1129,10 @@ body:has(.courses-layout){overflow-x:clip}
 .courses-rail{padding-top:6.5rem}
 .courses-nav{padding-top:0}
 
+.partner-details summary{cursor:pointer;list-style:none;color:#fff;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;transition:color .25s}
+.partner-details summary::-webkit-details-marker{display:none}
+.partner-details summary::after{content:"▾";font-size:.7rem;transition:transform .25s}
+.partner-details[open] summary::after{transform:rotate(180deg)}
+.partner-details summary:hover,.partner-details[open] summary{color:var(--sand)}
+.partner-details .partner-logo{margin-top:1rem}
+.footer-partner--row .partner-details{text-align:center}
