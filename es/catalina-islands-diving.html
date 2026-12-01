@@ -45,6 +45,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../css/styles.css?v=82">
+<link rel="stylesheet" href="../css/divelog.css?v=1">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -136,29 +137,24 @@
       <h2 class="h-title">Veinte islotes volcánicos, una concentración increíble de vida marina</h2>
       <p class="lead">Emergiendo del Pacífico a unos 40 minutos de Tamarindo, las Islas Catalinas son nuestro destino de buceo principal, y una de las zonas más ricas de Costa Rica. Fuertes corrientes alimentan una concentración inusualmente densa de vida marina a lo largo de más de veinte islotes y pináculos volcánicos.</p>
     </div>
-    <div class="stats stats--3" style="margin-top:1rem">
-      <div class="stat" data-reveal data-delay="1"><b data-count="20" data-suffix="+">20+</b><span>Sitios de buceo</span></div>
-      <div class="stat" data-reveal data-delay="2"><b data-count="40" data-suffix=" min">40 min</b><span>Trayecto en barco desde Tamarindo</span></div>
-      <div class="stat" data-reveal data-delay="3"><b>Dic–may</b><span>Temporada de mantarrayas</span></div>
-    </div>
-    <div class="padi-glance" data-reveal>
-      <h2 class="padi-glance__title">Buceo en las Islas Catalinas: las cifras clave</h2>
-      <p class="padi-glance__answer">Las Islas Catalinas son nuestro sitio principal de buceo, a unos 40 minutos en barco desde Tamarindo, en el Golfo de Papagayo: más de veinte islotes volcánicos y pináculos, de 10 a 30 m (33 a 100 pies) de profundidad, con dos inmersiones guiadas en privado desde $140 por persona.</p>
-      <table class="padi-glance__table">
-        <caption class="sr-only">Buceo en las Islas Catalinas: las cifras clave</caption>
-        <thead><tr><th scope="col">Dato</th><th scope="col">Islas Catalinas</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Trayecto en barco desde Tamarindo</th><td>Unos 40 minutos, según las condiciones del mar</td></tr>
-          <tr><th scope="row">Sitios de buceo</th><td>Más de 20 islotes volcánicos y pináculos</td></tr>
-          <tr><th scope="row">Rango de profundidad</th><td>Unos 10 a 30 m (33 a 100 pies)</td></tr>
-          <tr><th scope="row">Nivel</th><td>Desde principiantes supervisados (Discover Scuba) hasta buceadores Advanced</td></tr>
-          <tr><th scope="row">Inmersiones por salida</th><td>2, guiadas en privado</td></tr>
-          <tr><th scope="row">Precio</th><td>Fun Dive desde $140 por persona; Discover Scuba Diving desde $195</td></tr>
-          <tr><th scope="row">Temporada de mantarrayas</th><td>De diciembre a mayo</td></tr>
-          <tr><th scope="row">Otra fauna</th><td>Tortugas carey, tiburones de arrecife de punta blanca</td></tr>
-          <tr><th scope="row">Estatus de protección</th><td>No es oficialmente un área marina protegida</td></tr>
-        </tbody>
-      </table>
+    <div class="dlog" data-reveal>
+      <div class="dlog__head"><span><b>Registro de buceo</b> · Islas Catalinas</span><span class="dlog__live">Salty Horizon · Tamarindo</span></div>
+      <p class="dlog__intro">Las Islas Catalinas son nuestro sitio principal de buceo, a unos 40 minutos en barco desde Tamarindo, en el Golfo de Papagayo: más de veinte islotes volcánicos y pináculos, de 10 a 30 m (33 a 100 pies) de profundidad, con dos inmersiones guiadas en privado desde $140 por persona.</p>
+      <ul class="dlog__grid">
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Profundidad</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v">10–30<small>m</small></span><span class="dgauge" aria-hidden="true"><i style="--from:33.3%;--w:66.7%"></i></span><span class="dgauge-scale" aria-hidden="true"><span>0</span><span>15</span><span>30 m</span></span><span class="dlog__sub">rango</span></span><span class="dlog__face dlog__face--back">Los sitios de buceo están entre unos 10 y 30 m (33 a 100 pies) de profundidad.</span></button></li>
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Barco</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v">~<span data-to="40" data-dec="0" data-pad="0">40</span><small>min</small></span><span class="dlog__sub">desde Tamarindo</span></span><span class="dlog__face dlog__face--back">Unos 40 minutos en barco desde Tamarindo, según las condiciones del mar.</span></button></li>
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Sitios de buceo</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v"><span data-to="20" data-dec="0" data-pad="0">20</span>+</span><span class="dlog__sub"></span></span><span class="dlog__face dlog__face--back">Más de veinte islotes volcánicos y pináculos en el Golfo de Papagayo.</span></button></li>
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Mantarrayas</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v dlog__v--txt">dic→may</span><span class="mstrip" aria-hidden="true"><i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i></span><span class="mstrip-l" aria-hidden="true"><span>D</span><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span></span><span class="dlog__sub"></span></span><span class="dlog__face dlog__face--back">Los avistamientos de mantarrayas gigantes se reportan con más frecuencia de diciembre a mayo. Un avistamiento nunca está garantizado.</span></button></li>
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Inmersiones</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v"><span data-to="2" data-dec="0" data-pad="2">02</span></span><span class="dlog__sub">por salida</span></span><span class="dlog__face dlog__face--back">Dos inmersiones guiadas en privado por Fun Dive, desde $140 por persona.</span></button></li>
+      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Nivel</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v dlog__v--txt">Todos</span><span class="dlog__sub">De principiante a Advanced</span></span><span class="dlog__face dlog__face--back">Desde principiantes supervisados (Discover Scuba) hasta buceadores Advanced certificados.</span></button></li>
+      </ul>
+      <p class="dlog__hint">Toca una casilla para ver el detalle</p>
+      <dl class="dlog__foot">
+      <div><dt>Precio</dt><dd>Fun Dive desde $140 por persona; Discover Scuba Diving desde $195</dd></div>
+      <div><dt>Fauna</dt><dd>Tortugas carey, tiburones de arrecife de punta blanca</dd></div>
+      <div><dt>Estatus</dt><dd>No es oficialmente un área marina protegida</dd></div>
+      <div><dt>Formato</dt><dd>Siempre en privado: solo tú o tu grupo y tu instructor</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -171,37 +167,6 @@
         <span class="eyebrow">Diciembre – Mayo</span>
         <h2 class="h-title">Mantarrayas gigantes, rastreadas por nombre</h2>
         <p>De diciembre a mayo, las Catalinas son un lugar de avistamiento frecuentemente reportado para las mantarrayas gigantes oceánicas (<em>Mobula birostris</em>), la raya más grande del mundo, con una envergadura de hasta 8 metros. Sus movimientos aquí son rastreados por el proyecto de investigación Mantas Costa Rica, parte de la red internacional Manta Trust / MigraMar, mediante telemetría acústica e identificación fotográfica. Como con cualquier encuentro salvaje, un avistamiento nunca está garantizado, pero esta es la temporada para estar en el agua por ello.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--deep">
-  <div class="container">
-    <div class="title-block center" data-reveal>
-      <span class="eyebrow">Antes de bucear</span>
-      <h2 class="h-title">Bueno saber</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem">
-      <div class="book-card" data-reveal>
-        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h1.5l1-4h13l1 4H21M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></span>
-        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Cómo llegar</h3>
-        <p class="muted">Unos 40 minutos en barco desde Tamarindo, según el clima y las condiciones del mar. Cada salida parte directamente desde el pueblo.</p>
-      </div>
-      <div class="book-card" data-reveal data-delay="1">
-        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></span>
-        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Profundidad y nivel</h3>
-        <p class="muted">Los sitios de buceo están entre unos 10 y 30 metros (33 a 100 pies) de profundidad y varían en corriente, adecuados para distintos niveles, desde principiantes supervisados hasta buceadores avanzados, sin las exigencias de un sitio como las Bat Islands.</p>
-      </div>
-      <div class="book-card" data-reveal data-delay="2">
-        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></span>
-        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Estado de protección</h3>
-        <p class="muted">No es un área marina oficialmente protegida, a diferencia de las Bat Islands: un sitio naturalmente rico más que una reserva clasificada.</p>
-      </div>
-      <div class="book-card" data-reveal data-delay="3">
-        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>
-        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Siempre privado</h3>
-        <p class="muted">Cada inmersión es guiada en privado: solo tú o tu grupo y tu instructor, nunca integrados en una excursión de grupo grande.</p>
       </div>
     </div>
   </div>
@@ -220,26 +185,26 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--deep dcmp-sec">
   <div class="container">
     <div class="title-block center" data-reveal>
       <span class="eyebrow">Comparar</span>
-      <h2 class="h-title">Islas Catalinas o Bat Islands: ¿qué inmersión es para ti?</h2>
+      <h2 class="h-title">¿Catalinas o Bat Islands?</h2>
       <p class="lead">Elige las Catalinas para un trayecto más corto, una mayor variedad de niveles y mantarrayas de diciembre a mayo. Elige las Bat Islands para ver tiburones toro, si eres buceador certificado Advanced Open Water.</p>
     </div>
-    <div class="padi-glance" data-reveal>
-      <table class="padi-glance__table">
+    <div class="dcmp" data-reveal>
+      <table>
         <caption class="sr-only">Comparación de las Islas Catalinas y las Bat Islands</caption>
-        <thead><tr><td></td><th scope="col">Islas Catalinas</th><th scope="col">Bat Islands</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr-only">&nbsp;</span></th><th scope="col">Islas Catalinas</th><th scope="col">Bat Islands</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Trayecto en barco desde Tamarindo</th><td>Unos 40 minutos</td><td>Unas 2 horas</td></tr>
-          <tr><th scope="row">Profundidad</th><td>Unos 10 a 30 m (33 a 100 pies)</td><td>Promedio de unos 25 m, máximo de unos 30 m (80 a 100 pies)</td></tr>
-          <tr><th scope="row">Nivel</th><td>Desde principiantes supervisados (Discover Scuba) hasta buceadores Advanced</td><td>Se requiere Advanced Open Water</td></tr>
-          <tr><th scope="row">Principal atractivo</th><td>Mantarrayas gigantes (dic.–may.), tortugas marinas, tiburones de arrecife de punta blanca</td><td>Tiburones toro (may.–nov.)</td></tr>
-          <tr><th scope="row">Inmersiones por salida</th><td>2, guiadas en privado</td><td>3, guiadas en privado</td></tr>
-          <tr><th scope="row">Estatus de protección</th><td>No es oficialmente un área marina protegida</td><td>Sector Marino del Área de Conservación Guanacaste (Patrimonio de la Humanidad de la UNESCO)</td></tr>
-          <tr><th scope="row">Precio</th><td>Fun Dive desde $140 por persona</td><td>Bajo consulta</td></tr>
-          <tr><th scope="row">Reservar</th><td><a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a></td><td><a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a></td></tr>
+          <tr><th scope="row">Trayecto en barco desde Tamarindo</th><td data-site="Islas Catalinas">Unos 40 minutos</td><td data-site="Bat Islands">Unas 2 horas</td></tr>
+          <tr><th scope="row">Profundidad</th><td data-site="Islas Catalinas">Unos 10 a 30 m (33 a 100 pies)</td><td data-site="Bat Islands">Promedio de unos 25 m, máximo de unos 30 m (80 a 100 pies)</td></tr>
+          <tr><th scope="row">Nivel</th><td data-site="Islas Catalinas">Desde principiantes supervisados (Discover Scuba) hasta buceadores Advanced</td><td data-site="Bat Islands">Se requiere Advanced Open Water</td></tr>
+          <tr><th scope="row">Principal atractivo</th><td data-site="Islas Catalinas">Mantarrayas gigantes (dic.–may.), tortugas marinas, tiburones de arrecife de punta blanca</td><td data-site="Bat Islands">Tiburones toro (may.–nov.)</td></tr>
+          <tr><th scope="row">Inmersiones por salida</th><td data-site="Islas Catalinas">2, guiadas en privado</td><td data-site="Bat Islands">3, guiadas en privado</td></tr>
+          <tr><th scope="row">Estatus de protección</th><td data-site="Islas Catalinas">No es oficialmente un área marina protegida</td><td data-site="Bat Islands">Sector Marino del Área de Conservación Guanacaste (Patrimonio de la Humanidad de la UNESCO)</td></tr>
+          <tr><th scope="row">Precio</th><td data-site="Islas Catalinas">Fun Dive desde $140 por persona</td><td data-site="Bat Islands">Bajo consulta</td></tr>
+          <tr><th scope="row">Reservar</th><td data-site="Islas Catalinas"><a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a></td><td data-site="Bat Islands"><a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -363,5 +328,6 @@
 <script src="../js/core.js?v=7"></script>
 <script src="../js/cart.js?v=2"></script>
 <script src="../js/consent.js?v=1" defer></script>
+<script src="../js/divelog.js?v=1" defer></script>
 </body>
 </html>
