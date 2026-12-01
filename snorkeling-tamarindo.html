@@ -60,14 +60,26 @@
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
-      "@type":"Offer",
-      "url":"https://www.saltyhorizondiving.com/snorkeling-tamarindo.html",
-      "name":"Private Snorkeling",
-      "itemOffered":{"@type":"Service","name":"Private Snorkeling","provider":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"},"areaServed":"Tamarindo, Guanacaste, Costa Rica"},
-      "price":"90",
-      "priceCurrency":"USD",
-      "availability":"https://schema.org/InStock",
-      "seller":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
+      "@type": "Service",
+      "@id": "https://www.saltyhorizondiving.com/snorkeling-tamarindo.html#service",
+      "name": "Private Snorkeling",
+      "url": "https://www.saltyhorizondiving.com/snorkeling-tamarindo.html",
+      "provider": {
+        "@id": "https://www.saltyhorizondiving.com/#business",
+        "name": "Salty Horizon Exclusive Scuba Diving"
+      },
+      "areaServed": "Tamarindo, Guanacaste, Costa Rica",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.saltyhorizondiving.com/snorkeling-tamarindo.html",
+        "price": 90,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.saltyhorizondiving.com/#business",
+          "name": "Salty Horizon Exclusive Scuba Diving"
+        }
+      }
     },
     {
       "@type":"BreadcrumbList",

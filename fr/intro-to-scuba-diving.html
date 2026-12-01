@@ -60,14 +60,26 @@
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
-      "@type":"Offer",
-      "url":"https://www.saltyhorizondiving.com/fr/intro-to-scuba-diving.html",
-      "name":"Initiation Scuba (piscine)",
-      "itemOffered":{"@type":"Service","name":"Initiation Scuba (piscine)","provider":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"},"areaServed":"Tamarindo, Guanacaste, Costa Rica"},
-      "price":"80",
-      "priceCurrency":"USD",
-      "availability":"https://schema.org/InStock",
-      "seller":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
+      "@type": "Service",
+      "@id": "https://www.saltyhorizondiving.com/fr/intro-to-scuba-diving.html#service",
+      "name": "Initiation Scuba (piscine)",
+      "url": "https://www.saltyhorizondiving.com/fr/intro-to-scuba-diving.html",
+      "provider": {
+        "@id": "https://www.saltyhorizondiving.com/#business",
+        "name": "Salty Horizon Exclusive Scuba Diving"
+      },
+      "areaServed": "Tamarindo, Guanacaste, Costa Rica",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.saltyhorizondiving.com/fr/intro-to-scuba-diving.html",
+        "price": 80,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.saltyhorizondiving.com/#business",
+          "name": "Salty Horizon Exclusive Scuba Diving"
+        }
+      }
     },
     {
       "@type":"BreadcrumbList",

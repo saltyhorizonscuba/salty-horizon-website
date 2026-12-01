@@ -16,6 +16,7 @@ const I18N_DATA = {
 
     'hero.h1':'Buceo privado en Tamarindo, Costa Rica',
     'hero.tag':'A rhythm defined by you.',
+    'hero.rating':'5,0 · 48 reseñas en Google',
     'hero.cta1':'Reserva tu inmersión','hero.cta2':'Ver experiencias','hero.scroll':'Desplázate',
     'strip.private':'Solo inmersiones guiadas en privado','strip.padi':'Instructores PADI','strip.langs':'EN · FR · ES','strip.photos':'Fotos incluidas',
 
