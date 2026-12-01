@@ -45,7 +45,6 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css?v=82">
-<link rel="stylesheet" href="css/divelog.css?v=1">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -137,24 +136,29 @@
       <h2 class="h-title">Twenty volcanic islets, one incredible concentration of marine life</h2>
       <p class="lead">Rising from the Pacific about 40 minutes off Tamarindo, the Catalina Islands are our main dive destination, and one of the richest stretches of water in Costa Rica. Strong currents feed an unusually dense concentration of marine life across more than twenty volcanic islets and pinnacles.</p>
     </div>
-    <div class="dlog" data-reveal>
-      <div class="dlog__head"><span><b>Dive log</b> · Catalina Islands</span><span class="dlog__live">Salty Horizon · Tamarindo</span></div>
-      <p class="dlog__intro">The Catalina Islands are our main dive site, about 40 minutes by boat from Tamarindo in the Gulf of Papagayo: more than twenty volcanic islets and pinnacles, 10 to 30 m (33 to 100 ft) deep, with two privately guided dives from $140 per person.</p>
-      <ul class="dlog__grid">
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Depth</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v">10–30<small>m</small></span><span class="dgauge" aria-hidden="true"><i style="--from:33.3%;--w:66.7%"></i></span><span class="dgauge-scale" aria-hidden="true"><span>0</span><span>15</span><span>30 m</span></span><span class="dlog__sub">range</span></span><span class="dlog__face dlog__face--back">Dive sites range from about 10 to 30 m (33 to 100 ft) deep.</span></button></li>
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Boat</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v">~<span data-to="40" data-dec="0" data-pad="0">40</span><small>min</small></span><span class="dlog__sub">from Tamarindo</span></span><span class="dlog__face dlog__face--back">About 40 minutes by boat from Tamarindo, depending on sea conditions.</span></button></li>
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Dive sites</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v"><span data-to="20" data-dec="0" data-pad="0">20</span>+</span><span class="dlog__sub"></span></span><span class="dlog__face dlog__face--back">More than twenty volcanic islets and pinnacles in the Gulf of Papagayo.</span></button></li>
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Manta rays</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v dlog__v--txt">Dec→May</span><span class="mstrip" aria-hidden="true"><i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i></span><span class="mstrip-l" aria-hidden="true"><span>D</span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span></span><span class="dlog__sub"></span></span><span class="dlog__face dlog__face--back">Giant manta ray sightings are most commonly reported from December to May. A sighting is never guaranteed.</span></button></li>
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Dives</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v"><span data-to="2" data-dec="0" data-pad="2">02</span></span><span class="dlog__sub">per trip</span></span><span class="dlog__face dlog__face--back">Two privately guided dives per Fun Dive, from $140 per person.</span></button></li>
-      <li><button type="button" class="dlog__cell" aria-pressed="false"><span class="dlog__face dlog__face--front"><span class="dlog__k">Level</span><span class="dlog__flip" aria-hidden="true">↻</span><span class="dlog__v">All</span><span class="dlog__sub">Beginner to Advanced</span></span><span class="dlog__face dlog__face--back">From supervised beginners (Discover Scuba) up to certified Advanced divers.</span></button></li>
-      </ul>
-      <p class="dlog__hint">Tap a reading for the details</p>
-      <dl class="dlog__foot">
-      <div><dt>Price</dt><dd>Fun Dive from $140 per person; Discover Scuba Diving from $195</dd></div>
-      <div><dt>Wildlife</dt><dd>Hawksbill sea turtles, whitetip reef sharks</dd></div>
-      <div><dt>Status</dt><dd>Not formally a marine protected area</dd></div>
-      <div><dt>Format</dt><dd>Always private: just you or your group and your instructor</dd></div>
-      </dl>
+    <div class="stats stats--3" style="margin-top:1rem">
+      <div class="stat" data-reveal data-delay="1"><b data-count="20" data-suffix="+">20+</b><span>Dive sites</span></div>
+      <div class="stat" data-reveal data-delay="2"><b data-count="40" data-suffix=" min">40 min</b><span>Boat ride from Tamarindo</span></div>
+      <div class="stat" data-reveal data-delay="3"><b>Dec–May</b><span>Manta ray season</span></div>
+    </div>
+    <div class="padi-glance" data-reveal>
+      <h2 class="padi-glance__title">Catalina Islands diving: the key facts</h2>
+      <p class="padi-glance__answer">The Catalina Islands are our main dive site, about 40 minutes by boat from Tamarindo in the Gulf of Papagayo: more than twenty volcanic islets and pinnacles, 10 to 30 m (33 to 100 ft) deep, with two privately guided dives from $140 per person.</p>
+      <table class="padi-glance__table">
+        <caption class="sr-only">Catalina Islands diving: the key facts</caption>
+        <thead><tr><th scope="col">Fact</th><th scope="col">Catalina Islands</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Boat ride from Tamarindo</th><td>About 40 minutes, depending on sea conditions</td></tr>
+          <tr><th scope="row">Dive sites</th><td>More than 20 volcanic islets and pinnacles</td></tr>
+          <tr><th scope="row">Depth range</th><td>About 10 to 30 m (33 to 100 ft)</td></tr>
+          <tr><th scope="row">Level</th><td>Supervised beginners (Discover Scuba) up to Advanced divers</td></tr>
+          <tr><th scope="row">Dives per trip</th><td>2, privately guided</td></tr>
+          <tr><th scope="row">Price</th><td>Fun Dive from $140 per person; Discover Scuba Diving from $195</td></tr>
+          <tr><th scope="row">Manta ray season</th><td>December to May</td></tr>
+          <tr><th scope="row">Other wildlife</th><td>Hawksbill sea turtles, whitetip reef sharks</td></tr>
+          <tr><th scope="row">Protected status</th><td>Not formally a marine protected area</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -167,6 +171,37 @@
         <span class="eyebrow">December – May</span>
         <h2 class="h-title">Giant manta rays, tracked by name</h2>
         <p>From December to May, the Catalinas are a commonly reported sighting location for giant oceanic manta rays (<em>Mobula birostris</em>), the largest ray in the world, with a wingspan of up to 8 metres. Their movements here are tracked by the Mantas Costa Rica research project, part of the international Manta Trust / MigraMar network, using acoustic telemetry and photo identification. Like any wild encounter, a sighting is never guaranteed, but this is the season to be in the water for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep">
+  <div class="container">
+    <div class="title-block center" data-reveal>
+      <span class="eyebrow">Before You Dive</span>
+      <h2 class="h-title">Good to know</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem">
+      <div class="book-card" data-reveal>
+        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h1.5l1-4h13l1 4H21M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Getting there</h3>
+        <p class="muted">About 40 minutes by boat from Tamarindo, weather and sea conditions permitting. Every trip leaves directly from town.</p>
+      </div>
+      <div class="book-card" data-reveal data-delay="1">
+        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Depth &amp; level</h3>
+        <p class="muted">Dive sites range from about 10 to 30 metres (33 to 100 feet) deep and vary in current, suiting a range of levels from supervised beginners to advanced divers, without the demands of a site like the Bat Islands.</p>
+      </div>
+      <div class="book-card" data-reveal data-delay="2">
+        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Protected status</h3>
+        <p class="muted">Not a formally protected marine area, unlike the Bat Islands: a naturally rich site rather than a classified reserve.</p>
+      </div>
+      <div class="book-card" data-reveal data-delay="3">
+        <span class="ic" style="display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(31,163,181,.12);color:var(--teal);margin-bottom:1rem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Always private</h3>
+        <p class="muted">Every dive is privately guided: just you or your group and your instructor, never folded into a large group tour.</p>
       </div>
     </div>
   </div>
@@ -185,26 +220,26 @@
   </div>
 </section>
 
-<section class="section section--deep dcmp-sec">
+<section class="section">
   <div class="container">
     <div class="title-block center" data-reveal>
       <span class="eyebrow">Compare</span>
-      <h2 class="h-title">Catalinas or Bat Islands?</h2>
+      <h2 class="h-title">Catalina Islands vs Bat Islands: which dive suits you?</h2>
       <p class="lead">Choose the Catalinas for a shorter boat ride, a wider range of levels and manta rays from December to May. Choose the Bat Islands for bull sharks, if you are a certified Advanced Open Water diver.</p>
     </div>
-    <div class="dcmp" data-reveal>
-      <table>
+    <div class="padi-glance" data-reveal>
+      <table class="padi-glance__table">
         <caption class="sr-only">Catalina Islands and Bat Islands compared</caption>
-        <thead><tr><th scope="col"><span class="sr-only">&nbsp;</span></th><th scope="col">Catalina Islands</th><th scope="col">Bat Islands</th></tr></thead>
+        <thead><tr><td></td><th scope="col">Catalina Islands</th><th scope="col">Bat Islands</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Boat ride from Tamarindo</th><td data-site="Catalina Islands">About 40 minutes</td><td data-site="Bat Islands">About 2 hours</td></tr>
-          <tr><th scope="row">Depth</th><td data-site="Catalina Islands">About 10 to 30 m (33 to 100 ft)</td><td data-site="Bat Islands">Average about 25 m, maximum about 30 m (80 to 100 ft)</td></tr>
-          <tr><th scope="row">Level</th><td data-site="Catalina Islands">Supervised beginners (Discover Scuba) up to Advanced divers</td><td data-site="Bat Islands">Advanced Open Water required</td></tr>
-          <tr><th scope="row">Main attraction</th><td data-site="Catalina Islands">Giant manta rays (Dec–May), sea turtles, whitetip reef sharks</td><td data-site="Bat Islands">Bull sharks (May–Nov)</td></tr>
-          <tr><th scope="row">Dives per trip</th><td data-site="Catalina Islands">2, privately guided</td><td data-site="Bat Islands">3, privately guided</td></tr>
-          <tr><th scope="row">Protected status</th><td data-site="Catalina Islands">Not formally a marine protected area</td><td data-site="Bat Islands">Marine Sector of SINAC's Área de Conservación Guanacaste (UNESCO World Heritage Site)</td></tr>
-          <tr><th scope="row">Price</th><td data-site="Catalina Islands">Fun Dive from $140 per person</td><td data-site="Bat Islands">On request</td></tr>
-          <tr><th scope="row">Book</th><td data-site="Catalina Islands"><a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a></td><td data-site="Bat Islands"><a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a></td></tr>
+          <tr><th scope="row">Boat ride from Tamarindo</th><td>About 40 minutes</td><td>About 2 hours</td></tr>
+          <tr><th scope="row">Depth</th><td>About 10 to 30 m (33 to 100 ft)</td><td>Average about 25 m, maximum about 30 m (80 to 100 ft)</td></tr>
+          <tr><th scope="row">Level</th><td>Supervised beginners (Discover Scuba) up to Advanced divers</td><td>Advanced Open Water required</td></tr>
+          <tr><th scope="row">Main attraction</th><td>Giant manta rays (Dec–May), sea turtles, whitetip reef sharks</td><td>Bull sharks (May–Nov)</td></tr>
+          <tr><th scope="row">Dives per trip</th><td>2, privately guided</td><td>3, privately guided</td></tr>
+          <tr><th scope="row">Protected status</th><td>Not formally a marine protected area</td><td>Marine Sector of SINAC's Área de Conservación Guanacaste (UNESCO World Heritage Site)</td></tr>
+          <tr><th scope="row">Price</th><td>Fun Dive from $140 per person</td><td>On request</td></tr>
+          <tr><th scope="row">Book</th><td><a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a></td><td><a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -328,6 +363,5 @@
 <script src="js/core.js?v=7"></script>
 <script src="js/cart.js?v=2"></script>
 <script src="js/consent.js?v=1" defer></script>
-<script src="js/divelog.js?v=1" defer></script>
 </body>
 </html>
