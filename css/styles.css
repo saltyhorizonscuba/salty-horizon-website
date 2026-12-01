@@ -211,9 +211,6 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;color:var(--ink);fon
 .hero__logo{display:block;width:clamp(260px,38vw,560px);height:auto;margin-bottom:.9rem;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))}
 .hero h1 .eyebrow{font-size:clamp(1.05rem,2.2vw,1.4rem);letter-spacing:.1em}
 .hero__tag{max-width:540px;margin:1.6rem 0 2.4rem;font-size:1.05rem;color:var(--sand)}
-.hero__rating{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;margin:-1.3rem 0 2rem;font-size:.9rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:.02em}
-.hero__stars{color:#f5c451;letter-spacing:.12em}
-.hero__rating:hover span:last-child{text-decoration:underline}
 .hero__cta{display:flex;flex-wrap:wrap;gap:1rem}
 .hero__scroll{position:absolute;bottom:5.5rem;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-family:var(--font-display);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;display:none;flex-direction:column;align-items:center;gap:.5rem;opacity:.92;text-shadow:0 2px 14px rgba(0,0,0,.45);pointer-events:none}
 .hero__scroll .mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.7);border-radius:14px;position:relative}
@@ -922,7 +919,6 @@ body:has(.pagehero--mobile-plain) .header .brand--logo img{height:52px}
   .hero .eyebrow{margin-bottom:.25rem}
   .about-copy p[data-i18n="about.p1"]{display:none}
   .hero__tag{display:none}
-  .hero__rating{margin:.6rem 0 0;font-size:.82rem;align-self:center}
   .hero__cta{justify-content:center;text-align:center;margin-top:auto;padding-top:1.8rem}
   .hero__cta .btn{padding:.85rem 1.6rem;font-size:.76rem}
   .contact-info li{gap:.7rem;margin-bottom:.9rem}
