@@ -60,14 +60,26 @@
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
-      "@type":"Offer",
-      "url":"https://www.saltyhorizondiving.com/fun-dive-catalina-islands.html",
-      "name":"Fun Dive · Las Catalinas",
-      "itemOffered":{"@type":"Service","name":"Fun Dive · Las Catalinas","provider":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"},"areaServed":"Tamarindo, Guanacaste, Costa Rica"},
-      "price":"140",
-      "priceCurrency":"USD",
-      "availability":"https://schema.org/InStock",
-      "seller":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
+      "@type": "Service",
+      "@id": "https://www.saltyhorizondiving.com/fun-dive-catalina-islands.html#service",
+      "name": "Fun Dive · Las Catalinas",
+      "url": "https://www.saltyhorizondiving.com/fun-dive-catalina-islands.html",
+      "provider": {
+        "@id": "https://www.saltyhorizondiving.com/#business",
+        "name": "Salty Horizon Exclusive Scuba Diving"
+      },
+      "areaServed": "Tamarindo, Guanacaste, Costa Rica",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.saltyhorizondiving.com/fun-dive-catalina-islands.html",
+        "price": 140,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.saltyhorizondiving.com/#business",
+          "name": "Salty Horizon Exclusive Scuba Diving"
+        }
+      }
     },
     {
       "@type":"BreadcrumbList",

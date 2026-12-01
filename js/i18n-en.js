@@ -16,6 +16,7 @@ const I18N_DATA = {
 
     'hero.h1':'Private Scuba Diving in Tamarindo, Costa Rica',
     'hero.tag':'A rhythm defined by you.',
+    'hero.rating':'5.0 · 48 Google reviews',
     'hero.cta1':'Book your dive','hero.cta2':'Explore experiences','hero.scroll':'Scroll',
     'strip.private':'Only Privately Guided Dives','strip.padi':'PADI instructors','strip.langs':'EN · FR · ES','strip.photos':'Photos included',
 

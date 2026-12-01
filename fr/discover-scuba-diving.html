@@ -60,14 +60,26 @@
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
-      "@type":"Offer",
-      "url":"https://www.saltyhorizondiving.com/fr/discover-scuba-diving.html",
-      "name":"Baptême de plongée",
-      "itemOffered":{"@type":"Service","name":"Baptême de plongée","provider":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"},"areaServed":"Tamarindo, Guanacaste, Costa Rica"},
-      "price":"195",
-      "priceCurrency":"USD",
-      "availability":"https://schema.org/InStock",
-      "seller":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
+      "@type": "Service",
+      "@id": "https://www.saltyhorizondiving.com/fr/discover-scuba-diving.html#service",
+      "name": "Baptême de plongée",
+      "url": "https://www.saltyhorizondiving.com/fr/discover-scuba-diving.html",
+      "provider": {
+        "@id": "https://www.saltyhorizondiving.com/#business",
+        "name": "Salty Horizon Exclusive Scuba Diving"
+      },
+      "areaServed": "Tamarindo, Guanacaste, Costa Rica",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.saltyhorizondiving.com/fr/discover-scuba-diving.html",
+        "price": 195,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.saltyhorizondiving.com/#business",
+          "name": "Salty Horizon Exclusive Scuba Diving"
+        }
+      }
     },
     {
       "@type":"BreadcrumbList",
