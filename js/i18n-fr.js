@@ -16,7 +16,7 @@ const I18N_DATA = {
 
     'hero.h1':'Plongée sous-marine privée à Tamarindo, Costa Rica',
     'hero.tag':'A rhythm defined by you.',
-    'hero.rating':'5,0 · 48 avis Google',
+    'hero.rating':'Noté 5 étoiles sur Google',
     'hero.cta1':'Réserver ma plongée','hero.cta2':'Voir les expériences','hero.scroll':'Défiler',
     'strip.private':'Uniquement des plongées guidées en privé','strip.padi':'Instructeurs PADI','strip.langs':'EN · FR · ES','strip.photos':'Photos incluses',
 
