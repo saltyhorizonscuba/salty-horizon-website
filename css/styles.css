@@ -1315,14 +1315,15 @@ body:has(.courses-layout){overflow-x:clip}
 .footer-legal{text-align:center;font-size:.8rem;margin:1rem 0 0;color:#9fb6bf}
 .footer-legal a,.footer-legal button{color:#cdd9de;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 .legal{padding-top:9rem}
-.legal h1{color:#fff;font-size:clamp(2rem,5vw,3rem);margin-bottom:.4rem}
-.legal h2{color:#fff;font-size:1.3rem;margin:2.2rem 0 .6rem}
-.legal h3{color:#fff;font-size:1.05rem;margin:1.6rem 0 .4rem}
-.legal p,.legal li{color:#dce7eb;max-width:72ch}
+.legal,.legal *{font-style:italic}
+.legal h1{color:#fff;font-size:clamp(1.4rem,3.2vw,1.8rem);margin-bottom:.4rem}
+.legal h2{color:#fff;font-size:1.05rem;margin:1.8rem 0 .5rem}
+.legal h3{color:#fff;font-size:.92rem;margin:1.3rem 0 .3rem}
+.legal p,.legal li{color:#dce7eb;max-width:78ch;font-size:.82rem;line-height:1.55}
 .legal ul{list-style:disc;padding-left:1.3rem}
 .legal li{margin:.3rem 0}
 .legal a{color:var(--sand);text-decoration:underline}
-.legal .updated{color:#9fb6bf;font-size:.85rem}
+.legal .updated{color:#9fb6bf;font-size:.75rem}
 .map-consent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:320px;padding:1.5rem;text-align:center;background:rgba(255,255,255,.06);color:#dce7eb}
 .map-consent p{margin:0;max-width:44ch}
 .map-consent a{color:var(--sand);text-decoration:underline;font-size:.85rem}
