@@ -1320,7 +1320,8 @@ body:has(.courses-layout){overflow-x:clip}
 .legal h2{color:#fff;font-size:1.05rem;margin:1.8rem 0 .5rem}
 .legal h3{color:#fff;font-size:.92rem;margin:1.3rem 0 .3rem}
 .legal p,.legal li{color:#dce7eb;max-width:78ch;font-size:.82rem;line-height:1.55}
-.legal ul{list-style:disc;padding-left:1.3rem}
+.legal ul{list-style:disc;padding-left:1.3rem;margin:0 0 .85rem}
+.legal p{margin:0 0 .85rem}
 .legal li{margin:.3rem 0}
 .legal a{color:var(--sand);text-decoration:underline}
 .legal .updated{color:#9fb6bf;font-size:.75rem}
