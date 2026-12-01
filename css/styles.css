@@ -1,3 +1,8 @@
+/* Self-hosted fonts (Archivo, Inter), no request to Google */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
    SALTY HORIZON — Exclusive Scuba Diving, Tamarindo (Costa Rica)
    Modern immersive site · vanilla CSS · responsive
@@ -1142,3 +1147,28 @@ body:has(.courses-layout){overflow-x:clip}
 .partner-details summary:hover,.partner-details[open] summary{color:var(--sand)}
 .partner-details .partner-logo{margin-top:1rem}
 .footer-partner--row .partner-details{text-align:center}
+
+/* ---------- Cookie consent banner, legal footer links, privacy page, click-to-load map ---------- */
+.consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:10000;max-width:660px;margin:0 auto;background:#0a2733;color:#dce7eb;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 18px 50px -12px rgba(0,0,0,.65);display:flex;gap:.9rem 1.2rem;align-items:center;flex-wrap:wrap;font-size:.88rem;line-height:1.5}
+.consent p{margin:0;flex:1 1 260px}
+.consent a{color:var(--sand);text-decoration:underline}
+.consent__btns{display:flex;gap:.6rem;flex:0 0 auto}
+.consent__btn{font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:.7rem 1.2rem;min-height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.consent__btn--ok{background:var(--sand);border-color:var(--sand);color:#1a2c12}
+@media (max-width:560px){.consent__btns{width:100%}.consent__btn{flex:1}}
+.footer-legal{text-align:center;font-size:.8rem;margin:1rem 0 0;color:#9fb6bf}
+.footer-legal a,.footer-legal button{color:#cdd9de;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.legal{padding-top:9rem}
+.legal,.legal *{font-style:italic}
+.legal h1{color:#fff;font-size:clamp(1.4rem,3.2vw,1.8rem);margin-bottom:.4rem}
+.legal h2{color:#fff;font-size:1.05rem;margin:1.8rem 0 .5rem}
+.legal h3{color:#fff;font-size:.92rem;margin:1.3rem 0 .3rem}
+.legal p,.legal li{color:#dce7eb;max-width:78ch;font-size:.82rem;line-height:1.55}
+.legal ul{list-style:disc;padding-left:1.3rem;margin:0 0 .85rem}
+.legal p{margin:0 0 .85rem}
+.legal li{margin:.3rem 0}
+.legal a{color:var(--sand);text-decoration:underline}
+.legal .updated{color:#9fb6bf;font-size:.75rem}
+.map-consent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:320px;padding:1.5rem;text-align:center;background:rgba(255,255,255,.06);color:#dce7eb}
+.map-consent p{margin:0;max-width:44ch}
+.map-consent a{color:var(--sand);text-decoration:underline;font-size:.85rem}

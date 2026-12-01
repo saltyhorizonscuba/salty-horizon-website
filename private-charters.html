@@ -6,6 +6,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", {ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied", analytics_storage:"denied", wait_for_update:500});
+  try{ if(localStorage.getItem("sh_consent")==="granted") gtag("consent", "update", {ad_storage:"granted", ad_user_data:"granted", ad_personalization:"granted", analytics_storage:"granted"}); }catch(e){}
   gtag("js", new Date());
   gtag("config", "G-MGJK95GCH7");
   gtag("config", "AW-18323127988");
@@ -36,15 +38,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preload" as="image" href="images/playgrounds-hero.webp?v=1" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://wa.me">
 <link rel="preload" as="script" href="js/i18n-en.js?v=20">
 <link rel="preload" as="script" href="js/core.js?v=9">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/styles.css?v=91">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css?v=92">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -310,7 +310,8 @@
     <div class="footer-bottom" style="border:0;justify-content:center;text-align:center">
       <span>© <span data-year></span> Salty Horizon Exclusive · Tamarindo, Costa Rica · <a href="https://wa.me/50687759641" style="display:inline">+506 8775 9641</a></span>
     </div>
-  </div>
+    <p class="footer-legal"><a href="privacy.html">Privacy &amp; cookies</a> · <button type="button" data-cookie-settings>Cookie settings</button></p>
+</div>
 </footer>
 
 <div class="fab">
@@ -354,5 +355,6 @@
 <script src="js/i18n-en.js?v=20"></script>
 <script src="js/core.js?v=9"></script>
 <script src="js/cart.js?v=3"></script>
+<script src="js/consent.js?v=1" defer></script>
 </body>
 </html>
