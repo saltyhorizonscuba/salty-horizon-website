@@ -889,6 +889,8 @@ body:has(.pagehero--mobile-plain) .header .brand--logo img{height:52px}
   .field-row{grid-template-columns:1fr}
   .cart-inline__quickadd{flex-direction:column}
   .cart-inline__quickadd>.btn{width:100%}
+  /* Booking section on phones: drop the intro text, the 3 steps and the perks to get to the form faster */
+  #contact .title-block .lead,#contact .book-side{display:none}
   .field{margin-bottom:.85rem}
   .field select,.field input,.field textarea{padding:.65rem .8rem;font-size:.92rem}
   .field textarea{height:3.8rem;resize:none}
