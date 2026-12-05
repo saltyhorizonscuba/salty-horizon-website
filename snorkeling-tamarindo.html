@@ -40,11 +40,11 @@
 <link rel="preload" as="image" href="images/snorkel.webp?v=1" fetchpriority="high">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://wa.me">
-<link rel="preload" as="script" href="js/i18n-en.js?v=20">
+<link rel="preload" as="script" href="js/i18n-en.js?v=21">
 <link rel="preload" as="script" href="js/core.js?v=9">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=92">
+<link rel="stylesheet" href="css/styles.css?v=93">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -97,33 +97,37 @@
 <header class="header">
   <div class="container nav">
     <a href="./" class="brand brand--logo" aria-label="Salty Horizon: Exclusive Scuba Diving"><picture><source type="image/webp" srcset="images/logo-compact.webp?v=1 600w, images/logo.webp?v=1 1074w" sizes="(max-width:520px) 140px, 177px"><img src="images/logo.png?v=2" srcset="images/logo-compact.png?v=1 600w, images/logo.png?v=2 1074w" sizes="(max-width:520px) 140px, 177px" width="1074" height="400" alt="Salty Horizon: Exclusive Scuba Diving"></picture></a>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="snorkeling-tamarindo.html" class="active" hreflang="en">EN</a>
+      <a href="fr/snorkeling-tamarindo.html" hreflang="fr">FR</a>
+      <a href="es/snorkeling-tamarindo.html" hreflang="es">ES</a>
+    </div>
     <nav class="nav-links" aria-label="Primary">
-      <div class="nav-item">
-        <a href="experiences.html" data-i18n="nav.experiences">Experiences</a>
-        <div class="nav-dropdown">
-          <a href="intro-to-scuba-diving.html" data-i18n="card.intro.t">Intro to Scuba (Pool)</a>
-          <a href="discover-scuba-diving.html" data-i18n="card.discover.t">Discover Scuba Diving</a>
-          <a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a>
-          <a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a>
-          <a href="snorkeling-tamarindo.html" data-i18n="card.snorkel.t">Snorkeling</a>
-          <a href="padi-courses.html" data-i18n="card.courses.t">PADI Courses</a>
+      <div class="nav-group nav-group--left">
+        <div class="nav-item">
+          <a href="experiences.html" data-i18n="nav.experiences">Experiences</a>
+          <div class="nav-dropdown">
+            <a href="intro-to-scuba-diving.html" data-i18n="card.intro.t">Intro to Scuba (Pool)</a>
+            <a href="discover-scuba-diving.html" data-i18n="card.discover.t">Discover Scuba Diving</a>
+            <a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a>
+            <a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a>
+            <a href="snorkeling-tamarindo.html" data-i18n="card.snorkel.t">Snorkeling</a>
+            <a href="padi-courses.html" data-i18n="card.courses.t">PADI Courses</a>
+          </div>
         </div>
+        <a href="padi-courses.html" data-i18n="nav.courses">PADI Courses</a>
+        <a href="private-charters.html" data-i18n="nav.charters">Private Charters</a>
       </div>
-      <a href="private-charters.html" data-i18n="nav.charters">Private Charters</a>
-      <a href="padi-courses.html" data-i18n="nav.courses">PADI Courses</a>
-      <a href="scuba-diving-tamarindo-faq.html" data-i18n="nav.faq">FAQ</a>
-      <a href="blog/" data-i18n="nav.blog">The Blog</a>
-      <a href="our-story.html" data-i18n="nav.about">About</a>
-      <a href="./#gallery" data-i18n="nav.gallery">Gallery</a>
-      <a href="./#contact" data-i18n="nav.contact">Contact</a>
+      <div class="nav-group nav-group--right">
+        <a href="our-story.html" data-i18n="nav.about">About</a>
+        <a href="./#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="scuba-diving-tamarindo-faq.html" data-i18n="nav.faq">FAQ</a>
+        <a href="blog/" data-i18n="nav.blog">The Blog</a>
+        <a href="./#contact" data-i18n="nav.contact">Contact</a>
+      </div>
     </nav>
     <div class="nav-actions">
-      <div class="lang" role="group" aria-label="Language">
-        <a href="snorkeling-tamarindo.html" class="active" hreflang="en">EN</a>
-        <a href="fr/snorkeling-tamarindo.html" hreflang="fr">FR</a>
-        <a href="es/snorkeling-tamarindo.html" hreflang="es">ES</a>
-      </div>
-      <button type="button" class="cart-toggle" data-cart-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="cartDrawer" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-toggle__count" data-cart-count hidden>0</span></button><button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button type="button" class="cart-toggle" data-cart-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="cartDrawer" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-toggle__count" data-cart-count hidden>0</span></button><a href="./#bookForm" class="nav-book" data-i18n="nav.book">Book Now</a><button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -263,7 +267,7 @@
   </div>
 </div>
 
-<script src="js/i18n-en.js?v=20"></script>
+<script src="js/i18n-en.js?v=21"></script>
 <script src="js/core.js?v=9"></script>
 <script src="js/cart.js?v=3"></script>
 <script src="js/consent.js?v=1" defer></script>
