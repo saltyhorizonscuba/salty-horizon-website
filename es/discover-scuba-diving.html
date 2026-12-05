@@ -56,7 +56,7 @@
       "name":"Bautismo de buceo en Tamarindo, Costa Rica",
       "description":"Prueba el buceo por primera vez en Tamarindo: no se necesita certificación. Dos inmersiones privadas en el mar con un instructor PADI, desde $195.",
       "inLanguage":"es",
-      "isPartOf":{"@type":"WebSite","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Diving"},
+      "isPartOf":{"@type":"WebSite","@id":"https://www.saltyhorizondiving.com/#website","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Diving"},
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Diving"}
     },
     {
@@ -82,19 +82,24 @@
       }
     },
     {
-      "@type":"BreadcrumbList",
-      "itemListElement":[
-        {"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.saltyhorizondiving.com/es/"},
-        {"@type":"ListItem","position":2,"name":"Bautismo de buceo"}
-      ]
-    },
-    {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"¿Necesito experiencia para probar el buceo en Tamarindo?","acceptedAnswer":{"@type":"Answer","text":"No. El bautismo de buceo no requiere certificación ni experiencia previa."}},
         {"@type":"Question","name":"¿Qué es el Discover Scuba Diving y cómo funciona?","acceptedAnswer":{"@type":"Answer","text":"Empieza con un briefing privado con un instructor PADI, seguido de dos inmersiones guiadas de unos 45 minutos a 1 hora cada una. También es posible una sesión en piscina bajo pedido antes de salir al mar."}},
         {"@type":"Question","name":"¿Cuál es la edad mínima para probar el buceo?","acceptedAnswer":{"@type":"Answer","text":"10 años, tanto para el bautismo de buceo como para el curso Open Water Diver."}},
-        {"@type":"Question","name":"¿Hay que ser buen nadador para bucear?","acceptedAnswer":{"@type":"Answer","text":"No se requiere ninguna habilidad de natación competitiva; basta con sentirse cómodo en el agua."}}
+        {"@type":"Question","name":"¿Hay que ser buen nadador para bucear?","acceptedAnswer":{"@type":"Answer","text":"No se requiere ninguna habilidad de natación competitiva; basta con sentirse cómodo en el agua."}},
+        {"@type":"Question","name":"¿Dónde se bucea y a qué profundidad?","acceptedAnswer":{"@type":"Answer","text":"En las Islas Catalinas, a unos 40 minutos en barco desde Tamarindo. Sin certificación, la profundidad se limita a 12 metros y el instructor la ajusta a tu comodidad."}},
+        {"@type":"Question","name":"¿Hay un formulario médico?","acceptedAnswer":{"@type":"Answer","text":"Sí. Debes confirmar que eres apto médicamente para bucear y completar el formulario médico antes de la inmersión."}},
+        {"@type":"Question","name":"¿Puedo volar el mismo día?","acceptedAnswer":{"@type":"Answer","text":"No. Hay que esperar al menos 18 horas después de bucear antes de volar."}},
+        {"@type":"Question","name":"¿Puedo bucear con gafas?","acceptedAnswer":{"@type":"Answer","text":"Las gafas no caben bajo la máscara, pero las lentillas o una máscara graduada funcionan muy bien."}},
+        {"@type":"Question","name":"¿Y si me encanta?","acceptedAnswer":{"@type":"Answer","text":"El curso PADI Open Water Diver dura 3 días y te certifica hasta 18 metros. Desde $540."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.saltyhorizondiving.com/es/"},
+        {"@type":"ListItem","position":2,"name":"Bautismo de buceo"}
       ]
     }
   ]
@@ -120,7 +125,7 @@
             <a href="intro-to-scuba-diving.html" data-i18n="card.intro.t">Iniciación al buceo (piscina)</a>
             <a href="discover-scuba-diving.html" data-i18n="card.discover.t">Bautismo de buceo</a>
             <a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a>
-            <a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a>
+            <a href="fun-dive-bat-islands.html">Fun Dive · Islas Murciélago</a>
             <a href="snorkeling-tamarindo.html" data-i18n="card.snorkel.t">Snorkeling</a>
             <a href="padi-courses.html" data-i18n="card.courses.t">Cursos PADI</a>
           </div>
@@ -234,6 +239,10 @@
 <section class="section section--deep">
   <div class="container">
     <div class="title-block center" data-reveal>
+      <h2 class="h-title">Cómo es tu bautismo de buceo</h2>
+      <p class="muted" style="margin-top:1rem">Todo empieza con una charla privada con tu instructor PADI y algo de práctica de habilidades. Después vienen dos inmersiones guiadas en las Islas Catalinas, a unos 40 minutos en barco desde Tamarindo. Si prefieres empezar en aguas tranquilas, se puede organizar antes una sesión en piscina. Para buzos sin certificación la profundidad se limita a 12 metros, y el instructor la ajusta a tu comodidad.</p>
+    </div>
+    <div class="title-block center" data-reveal>
       <h2 class="h-title">Preguntas frecuentes</h2>
     </div>
     <div class="faq-list" data-reveal>
@@ -252,6 +261,26 @@
       <div class="faq-item">
         <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a4" id="dsd-q4"><span>¿Hay que ser buen nadador para bucear?</span></button></h3>
         <div class="faq-a" id="dsd-a4" role="region" aria-labelledby="dsd-q4" hidden><p>No se requiere ninguna habilidad de natación competitiva; basta con sentirse cómodo en el agua.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a5" id="dsd-q5"><span>¿Dónde se bucea y a qué profundidad?</span></button></h3>
+        <div class="faq-a" id="dsd-a5" role="region" aria-labelledby="dsd-q5" hidden><p>En las Islas Catalinas, a unos 40 minutos en barco desde Tamarindo. Sin certificación, la profundidad se limita a 12 metros y el instructor la ajusta a tu comodidad.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a6" id="dsd-q6"><span>¿Hay un formulario médico?</span></button></h3>
+        <div class="faq-a" id="dsd-a6" role="region" aria-labelledby="dsd-q6" hidden><p>Sí. Debes confirmar que eres apto médicamente para bucear y completar el formulario médico antes de la inmersión.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a7" id="dsd-q7"><span>¿Puedo volar el mismo día?</span></button></h3>
+        <div class="faq-a" id="dsd-a7" role="region" aria-labelledby="dsd-q7" hidden><p>No. Hay que esperar al menos 18 horas después de bucear antes de volar.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a8" id="dsd-q8"><span>¿Puedo bucear con gafas?</span></button></h3>
+        <div class="faq-a" id="dsd-a8" role="region" aria-labelledby="dsd-q8" hidden><p>Las gafas no caben bajo la máscara, pero las lentillas o una máscara graduada funcionan muy bien.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a9" id="dsd-q9"><span>¿Y si me encanta?</span></button></h3>
+        <div class="faq-a" id="dsd-a9" role="region" aria-labelledby="dsd-q9" hidden><p>El curso PADI Open Water Diver dura 3 días y te certifica hasta 18 metros. Desde $540.</p></div>
       </div>
     </div>
   </div>

@@ -56,7 +56,7 @@
       "name":"Discover Scuba Diving in Tamarindo, Costa Rica",
       "description":"Try scuba diving for the first time in Tamarindo: no certification needed. Two privately guided ocean dives with a PADI instructor, from $195.",
       "inLanguage":"en",
-      "isPartOf":{"@type":"WebSite","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Diving"},
+      "isPartOf":{"@type":"WebSite","@id":"https://www.saltyhorizondiving.com/#website","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Diving"},
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Diving"}
     },
     {
@@ -82,19 +82,24 @@
       }
     },
     {
-      "@type":"BreadcrumbList",
-      "itemListElement":[
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saltyhorizondiving.com/"},
-        {"@type":"ListItem","position":2,"name":"Discover Scuba Diving"}
-      ]
-    },
-    {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"Do I need experience to try scuba diving in Tamarindo?","acceptedAnswer":{"@type":"Answer","text":"No. The Discover Scuba Diving experience requires no prior certification or experience."}},
         {"@type":"Question","name":"What is Discover Scuba Diving, and how does it work?","acceptedAnswer":{"@type":"Answer","text":"It starts with a private briefing with a PADI instructor, followed by two guided dives of roughly 45 minutes to 1 hour each. A pool session is also possible on demand before heading out to the ocean."}},
         {"@type":"Question","name":"What's the minimum age to try scuba diving?","acceptedAnswer":{"@type":"Answer","text":"10 years old, for both the Discover Scuba Diving experience and the Open Water Diver course."}},
-        {"@type":"Question","name":"Do I need to be a strong swimmer to dive?","acceptedAnswer":{"@type":"Answer","text":"No competitive swimming ability is required; being comfortable in the water is enough."}}
+        {"@type":"Question","name":"Do I need to be a strong swimmer to dive?","acceptedAnswer":{"@type":"Answer","text":"No competitive swimming ability is required; being comfortable in the water is enough."}},
+        {"@type":"Question","name":"Where do we dive, and how deep?","acceptedAnswer":{"@type":"Answer","text":"At the Catalina Islands, about 40 minutes by boat from Tamarindo. For non-certified divers, depth is limited to 12 metres and your instructor adjusts it to what feels comfortable for you."}},
+        {"@type":"Question","name":"Is there a medical form?","acceptedAnswer":{"@type":"Answer","text":"Yes. You need to confirm you are medically fit to dive, and the medical form must be completed before the dive."}},
+        {"@type":"Question","name":"Can I fly the same day?","acceptedAnswer":{"@type":"Answer","text":"No. Wait at least 18 hours after diving before flying."}},
+        {"@type":"Question","name":"Can I dive with glasses?","acceptedAnswer":{"@type":"Answer","text":"Glasses do not fit under a mask, but contact lenses or a prescription dive mask both work well."}},
+        {"@type":"Question","name":"What comes next if I love it?","acceptedAnswer":{"@type":"Answer","text":"The PADI Open Water Diver course takes 3 days and certifies you to 18 metres. It starts at $540."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saltyhorizondiving.com/"},
+        {"@type":"ListItem","position":2,"name":"Discover Scuba Diving"}
       ]
     }
   ]
@@ -234,6 +239,10 @@
 <section class="section section--deep">
   <div class="container">
     <div class="title-block center" data-reveal>
+      <h2 class="h-title">How your first dive day works</h2>
+      <p class="muted" style="margin-top:1rem">It starts with a private briefing with your PADI instructor and some skills practice. Then come two guided dives at the Catalina Islands, about 40 minutes by boat from Tamarindo. A pool session can be arranged beforehand if you would rather start in calm water. For non-certified divers the depth is limited to 12 metres, and your instructor adjusts it to what feels comfortable for you.</p>
+    </div>
+    <div class="title-block center" data-reveal>
       <h2 class="h-title">Frequently asked questions</h2>
     </div>
     <div class="faq-list" data-reveal>
@@ -252,6 +261,26 @@
       <div class="faq-item">
         <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a4" id="dsd-q4"><span>Do I need to be a strong swimmer to dive?</span></button></h3>
         <div class="faq-a" id="dsd-a4" role="region" aria-labelledby="dsd-q4" hidden><p>No competitive swimming ability is required; being comfortable in the water is enough.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a5" id="dsd-q5"><span>Where do we dive, and how deep?</span></button></h3>
+        <div class="faq-a" id="dsd-a5" role="region" aria-labelledby="dsd-q5" hidden><p>At the Catalina Islands, about 40 minutes by boat from Tamarindo. For non-certified divers, depth is limited to 12 metres and your instructor adjusts it to what feels comfortable for you.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a6" id="dsd-q6"><span>Is there a medical form?</span></button></h3>
+        <div class="faq-a" id="dsd-a6" role="region" aria-labelledby="dsd-q6" hidden><p>Yes. You need to confirm you are medically fit to dive, and the medical form must be completed before the dive.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a7" id="dsd-q7"><span>Can I fly the same day?</span></button></h3>
+        <div class="faq-a" id="dsd-a7" role="region" aria-labelledby="dsd-q7" hidden><p>No. Wait at least 18 hours after diving before flying.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a8" id="dsd-q8"><span>Can I dive with glasses?</span></button></h3>
+        <div class="faq-a" id="dsd-a8" role="region" aria-labelledby="dsd-q8" hidden><p>Glasses do not fit under a mask, but contact lenses or a prescription dive mask both work well.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a9" id="dsd-q9"><span>What comes next if I love it?</span></button></h3>
+        <div class="faq-a" id="dsd-a9" role="region" aria-labelledby="dsd-q9" hidden><p>The PADI Open Water Diver course takes 3 days and certifies you to 18 metres. It starts at $540.</p></div>
       </div>
     </div>
   </div>
