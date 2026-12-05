@@ -69,6 +69,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="header">
   <div class="container nav">
@@ -103,7 +104,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <article>
 <div class="container">
   <div class="article-header">
@@ -269,9 +270,10 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Estimated total</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Some items are priced on request and will be confirmed on WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Preferred date</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Your name</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
-    <div class="field"><label data-i18n="book.fmsg">Anything else?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Preferred date</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Your name</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">Anything else?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Send booking on WhatsApp</button>
   </div>
 </div>

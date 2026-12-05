@@ -127,6 +127,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- HEADER -->
 <header class="header">
@@ -167,7 +168,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero__bg"><picture>
@@ -461,6 +462,7 @@
           <div class="field"><label for="book-name" data-i18n="book.fname">Your name</label><input id="book-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First & last name"></div>
         </div>
         <div class="field"><label for="book-note" data-i18n="book.fmsg">Anything else?</label><textarea id="book-note" name="cartNote" rows="3" data-i18n-ph="book.fmsgPh" placeholder="Level, questions…"></textarea></div>
+        <p class="cart-policy" data-i18n="cart.policy">A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%.</p>
         <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
           <span data-i18n="book.submit">Send booking on WhatsApp</span>
@@ -746,9 +748,10 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Estimated total</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Some items are priced on request and will be confirmed on WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Preferred date</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Your name</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
-    <div class="field"><label data-i18n="book.fmsg">Anything else?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Preferred date</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Your name</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">Anything else?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Send booking on WhatsApp</button>
   </div>
 </div>

@@ -3,11 +3,43 @@
    ============================================================ */
 const WA_PHONE = '50687759641'; // WhatsApp number, international format
 
+/* ---------------- Booking reference ---------------- */
+// A short code quoted in every WhatsApp message, also sent with the GA4 events,
+// so a conversation can be traced back to the visit (page, source) it came from.
+function shBookingRef(){
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for(let i = 0; i < 5; i++) out += abc[Math.floor(Math.random() * abc.length)];
+  return 'SH-' + out;
+}
+function shAddRef(url, ref){
+  if(url.indexOf('https://wa.me/') !== 0) return url;
+  const parts = url.split('?');
+  const params = new URLSearchParams(parts[1] || '');
+  const text = params.get('text') || t('wa.hi');
+  return parts[0] + '?text=' + encodeURIComponent(text + '\n\nRef: ' + ref);
+}
+
+/* ---------------- Keyboard focus inside dialogs ---------------- */
+// Keeps Tab / Shift+Tab inside an open dialog (cart drawer, lightbox).
+function shTrapFocus(box, e){
+  if(e.key !== 'Tab') return;
+  const items = [...box.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>!el.disabled && el.offsetParent !== null);
+  if(!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  const inside = box.contains(document.activeElement);
+  if(e.shiftKey && (!inside || document.activeElement === first)){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && (!inside || document.activeElement === last)){ e.preventDefault(); first.focus(); }
+}
+
 /* ---------------- Google Ads conversion tracking (WhatsApp clicks) ---------------- */
 // Fires a Google Ads conversion event, then redirects to `url`. If gtag.js
 // didn't load (ad blockers, network) or its callback never fires, a short
 // timeout still lets the user through: a lost conversion beats a dead link.
-function gtag_report_conversion(url, openInNewTab, source){
+function gtag_report_conversion(url, openInNewTab, source, ref){
+  ref = ref || shBookingRef();
+  url = shAddRef(url, ref);
   let navigated = false;
   // Open the tab synchronously, while still inside the click handler, so
   // browsers (Safari especially) don't block it as a popup once we later
@@ -34,7 +66,8 @@ function gtag_report_conversion(url, openInNewTab, source){
   gtag('event', 'whatsapp_click', {
     'send_to': 'G-MGJK95GCH7',
     'link_url': url,
-    'click_location': source || 'whatsapp'
+    'click_location': source || 'whatsapp',
+    'booking_ref': ref
   });
   setTimeout(go, 1000);
   return false;
@@ -101,8 +134,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const burger=document.querySelector('.burger');
   const links=document.querySelector('.nav-links');
   if(burger&&links){
-    burger.addEventListener('click', ()=>{ burger.classList.toggle('open'); links.classList.toggle('open'); });
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{ burger.classList.remove('open'); links.classList.remove('open'); }));
+    const setNav=(isOpen)=>{ burger.classList.toggle('open', isOpen); links.classList.toggle('open', isOpen); burger.setAttribute('aria-expanded', String(isOpen)); };
+    setNav(false);
+    burger.addEventListener('click', ()=> setNav(!links.classList.contains('open')));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> setNav(false)));
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape' && links.classList.contains('open')){ setNav(false); burger.focus(); } });
   }
 
   // reveal on scroll
@@ -132,28 +168,25 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const lbImg=lb.querySelector('img');
     const figs=[...document.querySelectorAll('.gallery figure')];
     const srcs=figs.map(f=>f.dataset.full || f.querySelector('img').src);
-    let idx=0;
-    const show=(i)=>{ idx=(i+srcs.length)%srcs.length; lbImg.src=srcs[idx]; };
-    const open=(i)=>{ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; };
-    const close=()=>{ lb.classList.remove('open'); document.body.style.overflow=''; };
-    figs.forEach((f,i)=>f.addEventListener('click',()=>open(i)));
+    let idx=0, opener=null;
+    lb.setAttribute('role','dialog');
+    lb.setAttribute('aria-modal','true');
+    lb.setAttribute('aria-label', t('a11y.lightbox'));
+    const show=(i)=>{ idx=(i+srcs.length)%srcs.length; lbImg.src=srcs[idx]; lbImg.alt=figs[idx].querySelector('img').alt; };
+    const open=(i)=>{ opener=figs[i]; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; lb.querySelector('.lb-close').focus({preventScroll:true}); };
+    const close=()=>{ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(opener) opener.focus({preventScroll:true}); };
+    figs.forEach((f,i)=>{
+      f.tabIndex=0;
+      f.setAttribute('role','button');
+      f.setAttribute('aria-label', t('a11y.enlarge')+' : '+f.querySelector('img').alt);
+      f.addEventListener('click',()=>open(i));
+      f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f.click(); } });
+    });
     lb.querySelector('.lb-next').addEventListener('click',e=>{e.stopPropagation();show(idx+1);});
     lb.querySelector('.lb-prev').addEventListener('click',e=>{e.stopPropagation();show(idx-1);});
     lb.querySelector('.lb-close').addEventListener('click',close);
     lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
-    document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; if(e.key==='Escape')close(); if(e.key==='ArrowRight')show(idx+1); if(e.key==='ArrowLeft')show(idx-1); });
-  }
-
-  // testimonials carousel
-  const slides=[...document.querySelectorAll('.tslide')];
-  const dotsWrap=document.querySelector('.tdots');
-  if(slides.length && dotsWrap){
-    let cur=0, timer;
-    slides.forEach((s,i)=>{ const b=document.createElement('button'); b.addEventListener('click',()=>{go(i);reset();}); dotsWrap.appendChild(b); });
-    const dots=[...dotsWrap.children];
-    const go=(i)=>{ slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); cur=(i+slides.length)%slides.length; slides[cur].classList.add('active'); dots[cur].classList.add('active'); };
-    const reset=()=>{ clearInterval(timer); timer=setInterval(()=>go(cur+1),6000); };
-    go(0); reset();
+    document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; shTrapFocus(lb,e); if(e.key==='Escape')close(); if(e.key==='ArrowRight')show(idx+1); if(e.key==='ArrowLeft')show(idx-1); });
   }
 
   // The homepage's "Book your experience" section is now the same inline
@@ -180,7 +213,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const a = e.target.closest('a[href^="https://wa.me/"]');
     if(!a) return;
     e.preventDefault();
-    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : 'inline_link');
+    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : a.closest('.cta-bar') ? 'sticky_bar' : 'inline_link');
   });
 
   // generic "book this experience" links: prefill select + scroll
@@ -300,7 +333,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const n = cfCards.length;
     // pos is a fractional carousel position: a rAF loop drifts it continuously
     // (desktop only) and eases it to a target when a card is clicked/swiped.
-    let active = Math.floor(n/2), pos = active, target = null, last = 0, raf = 0, paused = false, inView = true;
+    let active = Math.floor(n/2), pos = active, target = null, last = 0, raf = 0, paused = false, hovering = false, inView = true;
     const cfDesk = window.matchMedia('(min-width:761px)');
     const cfReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const cfRender = ()=>{
@@ -327,7 +360,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         const diff = target - pos;
         if(Math.abs(diff) < .002){ pos = target; target = null; }
         else pos += diff * Math.min(1, dt * 6);
-      } else if(!paused && !cfReduce.matches){
+      } else if(!paused && !hovering && !cfReduce.matches){
         pos += dt * 0.22;
       }
       cfRender();
@@ -396,6 +429,21 @@ document.addEventListener('DOMContentLoaded', ()=>{
     };
     cfTrack.addEventListener('pointerup', cfEndDrag);
     cfTrack.addEventListener('pointercancel', ()=>{ cfDragging = false; cfDragX = null; cfDragY = null; cfIsHorizontal = null; });
+
+    // the drift stops while the pointer or keyboard focus is on the photos,
+    // and a button stops it for good (WCAG 2.2.2).
+    cfTrack.addEventListener('pointerenter', (e)=>{ if(e.pointerType === 'mouse') hovering = true; });
+    cfTrack.addEventListener('pointerleave', ()=>{ hovering = false; });
+    cfTrack.addEventListener('focusin', ()=>{ hovering = true; });
+    cfTrack.addEventListener('focusout', ()=>{ hovering = false; });
+    cfCards.forEach((card,i)=>card.addEventListener('focus', ()=>cfGo(i)));
+    const cfPause = document.createElement('button');
+    cfPause.type = 'button';
+    cfPause.className = 'gallery-pause';
+    const cfLabel = ()=>{ cfPause.textContent = t(paused ? 'a11y.play' : 'a11y.pause'); };
+    cfPause.addEventListener('click', ()=>{ paused = !paused; cfLabel(); });
+    cfLabel();
+    cfRoot.appendChild(cfPause);
 
     cfRender();
     cfStart();

@@ -82,6 +82,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
 <header class="header">
   <div class="container nav">
@@ -121,7 +122,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="pagehero">
   <picture><source type="image/webp" srcset="../images/catalinas.webp?v=1"><img src="../images/catalinas.jpg?v=3" fetchpriority="high" width="1500" height="1312" alt="Plongeurs privés guidés aux îles Catalinas, Costa Rica"></picture>
   <div class="container pagehero__inner">
@@ -296,9 +297,10 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Total estimé</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Certains éléments sont sur devis et seront confirmés sur WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Date souhaitée</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Votre nom</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Prénom &amp; nom"></div>
-    <div class="field"><label data-i18n="book.fmsg">Autre chose ?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Niveau, questions, demandes particulières…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Date souhaitée</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Votre nom</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Prénom &amp; nom"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">Autre chose ?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Niveau, questions, demandes particulières…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">Un acompte confirme votre réservation (son montant dépend de l’activité). Annulation 7 jours ou plus avant : remboursement à 100 %. De 3 à 6 jours avant : 50 %.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Envoyer ma réservation sur WhatsApp</button>
   </div>
 </div>

@@ -83,6 +83,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="header">
   <div class="container nav">
@@ -123,7 +124,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="pagehero">
   <picture><source type="image/webp" srcset="../images/bat-bullshark.webp?v=1"><img src="../images/bat-bullshark.jpg?v=2" fetchpriority="high" width="1136" height="1500" style="object-position:center 30%" alt="Tiburón toro en las Bat Islands, Costa Rica"></picture>
   <div class="container pagehero__inner">
@@ -305,9 +306,10 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Total estimado</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Algunos elementos son a consultar y se confirmarán por WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Fecha preferida</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Tu nombre</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
-    <div class="field"><label data-i18n="book.fmsg">¿Algo más?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, peticiones especiales…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Fecha preferida</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Tu nombre</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">¿Algo más?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, peticiones especiales…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">Un depósito confirma tu reserva (el importe depende de la actividad). Cancelación 7 días o más antes: reembolso del 100 %. De 3 a 6 días antes: 50 %.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Enviar reserva por WhatsApp</button>
   </div>
 </div>

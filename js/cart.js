@@ -10,13 +10,28 @@
 const CART_TAX_RATE = 0.13; // Costa Rica IVA
 const CART_MAX_QTY = 12;
 
-// Partner promo codes (case-insensitive): code -> discount rate on the subtotal.
-// Client-side only, like the rest of the cart: the booking is confirmed by hand
-// on WhatsApp, where the code is quoted so it can be checked.
+// Partner promo codes: hash of the upper-cased code -> discount rate on the
+// subtotal. Hashed so the codes can't simply be read in the page source; this
+// is obfuscation, not security. The booking is confirmed by hand on WhatsApp,
+// where the code is quoted so it can be checked.
 const CART_PROMOS = {
-  TOUTCOSTARICA15: 0.15,
-  VERTCR: 0.10
+  '14ebf1c8993905': 0.15,
+  '5b3c43137ffd6': 0.10
 };
+
+// cyrb53 string hash. To add a code, run cartHash('NEWCODE') in the browser console.
+function cartHash(str, seed = 0x5a17){
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for(let i = 0; i < str.length; i++){
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+const cartPromoRate = (code)=> CART_PROMOS[cartHash(code)] || 0;
 
 // Single source of truth for what can be added to the cart: id -> i18n key
 // (reuses the same keys already used for the experience card titles) + price.
@@ -31,33 +46,58 @@ const CART_CATALOG = {
   course:    { key:'card.courses.t',   price:null }
 };
 
-// Cart storage shape: { [id]: qty }
-function cartGetItems(){
+// localStorage can throw (blocked storage, some private modes, quota). The
+// cart then lives in memory for the current page instead of breaking.
+const cartMemory = {};
+function cartRead(key){
+  if(key in cartMemory) return cartMemory[key];
+  try{ return localStorage.getItem(key); }catch(e){ return null; }
+}
+function cartWrite(key, value){
   try{
-    const data = JSON.parse(localStorage.getItem('sh_cart_items'));
+    if(value === null) localStorage.removeItem(key); else localStorage.setItem(key, value);
+    delete cartMemory[key];
+  }catch(e){ cartMemory[key] = value; }
+}
+function cartReadObject(key){
+  try{
+    const data = JSON.parse(cartRead(key));
     return (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
   }catch(e){ return {}; }
 }
-function cartSaveItems(items){ localStorage.setItem('sh_cart_items', JSON.stringify(items)); }
 
-function cartGetForm(){
-  try{ return JSON.parse(localStorage.getItem('sh_cart_form')) || {}; }
-  catch(e){ return {}; }
-}
-function cartSaveForm(form){ localStorage.setItem('sh_cart_form', JSON.stringify(form)); }
+// Cart storage shape: { [id]: qty }
+function cartGetItems(){ return cartReadObject('sh_cart_items'); }
+function cartSaveItems(items){ cartWrite('sh_cart_items', JSON.stringify(items)); }
+
+function cartGetForm(){ return cartReadObject('sh_cart_form'); }
+function cartSaveForm(form){ cartWrite('sh_cart_form', JSON.stringify(form)); }
 
 function cartGetPromo(){
-  const code = (localStorage.getItem('sh_cart_promo') || '').toUpperCase();
-  return CART_PROMOS[code] ? code : '';
+  const code = (cartRead('sh_cart_promo') || '').toUpperCase();
+  return cartPromoRate(code) ? code : '';
 }
-function cartSavePromo(code){
-  if(code) localStorage.setItem('sh_cart_promo', code); else localStorage.removeItem('sh_cart_promo');
+function cartSavePromo(code){ cartWrite('sh_cart_promo', code || null); }
+
+/* ---------------- GA4 funnel events ---------------- */
+function cartGaItem(id, qty){
+  const c = CART_CATALOG[id];
+  const item = { item_id: id, item_name: id, quantity: qty };
+  if(typeof c.price === 'number') item.price = c.price;
+  return item;
+}
+function cartTrack(name, params){
+  if(typeof gtag !== 'function') return;
+  gtag('event', name, Object.assign({ send_to: 'G-MGJK95GCH7', currency: 'USD' }, params));
+}
+function cartTrackAdd(id){
+  cartTrack('add_to_cart', { value: CART_CATALOG[id].price || 0, items: [cartGaItem(id, 1)] });
 }
 
 function cartAdd(id){
   if(!CART_CATALOG[id]) return;
   const items = cartGetItems();
-  if(!items[id]) items[id] = 1;
+  if(!items[id]){ items[id] = 1; cartTrackAdd(id); }
   cartSaveItems(items);
   cartRender();
 }
@@ -72,7 +112,7 @@ function cartSetQty(id, qty){
   if(!items[id]) return;
   qty = Math.max(0, Math.min(CART_MAX_QTY, qty));
   if(qty === 0){ delete items[id]; }
-  else { items[id] = qty; }
+  else { if(qty > items[id]) cartTrackAdd(id); items[id] = qty; }
   cartSaveItems(items);
   cartRender();
 }
@@ -89,7 +129,7 @@ function cartTotals(){
     else hasOnRequest = true;
   });
   const promo = cartGetPromo();
-  const rate = promo ? CART_PROMOS[promo] : 0;
+  const rate = promo ? cartPromoRate(promo) : 0;
   const discount = subtotal * rate;
   const tax = (subtotal - discount) * CART_TAX_RATE;
   return { subtotal, discount, promo, rate, tax, total: subtotal - discount + tax, hasOnRequest, count, lines: Object.keys(items).length };
@@ -123,20 +163,27 @@ function cartRender(){
     return '<div class="cart-item">'
       +'<span class="cart-item__name">'+t(c.key)+'</span>'
       +'<div class="cart-item__qty">'
-        +'<button type="button" data-cart-qty-dec="'+id+'" aria-label="-">&minus;</button>'
-        +'<span>'+qty+'</span>'
-        +'<button type="button" data-cart-qty-inc="'+id+'" aria-label="+">+</button>'
+        +'<button type="button" data-cart-qty-dec="'+id+'" aria-label="'+t('a11y.less')+' : '+t(c.key)+'">&minus;</button>'
+        +'<span aria-live="polite">'+qty+'</span>'
+        +'<button type="button" data-cart-qty-inc="'+id+'" aria-label="'+t('a11y.more')+' : '+t(c.key)+'">+</button>'
       +'</div>'
       +'<span class="cart-item__price">'+priceLabel+'</span>'
-      +'<button type="button" class="cart-item__remove" data-cart-remove="'+id+'" aria-label="'+t('cart.remove')+'">&times;</button>'
+      +'<button type="button" class="cart-item__remove" data-cart-remove="'+id+'" aria-label="'+t('cart.remove')+' : '+t(c.key)+'">&times;</button>'
       +'</div>';
   }).join('');
   document.querySelectorAll('[data-cart-list]').forEach(list=>{
+    // re-rendering destroys the focused button: put focus back on its twin
+    const focused = list.contains(document.activeElement) ? document.activeElement : null;
+    const attr = focused && [...focused.attributes].find(a=>a.name.indexOf('data-cart-') === 0);
     if(ids.length === 0){
       const href = list.dataset.cartEmptyHref || 'experiences.html';
       list.innerHTML = '<a class="cart-empty" href="'+href+'">'+t('cart.empty')+'</a>';
     } else {
       list.innerHTML = itemsHtml;
+    }
+    if(attr){
+      const next = list.querySelector('['+attr.name+'="'+attr.value+'"]') || list.querySelector('button,a');
+      if(next) next.focus({preventScroll:true});
     }
   });
 
@@ -155,6 +202,7 @@ function cartRender(){
   document.querySelectorAll('[data-cart-totals]').forEach(el=>{ el.hidden = tt.subtotal === 0; });
   document.querySelectorAll('[data-cart-onrequest]').forEach(el=>{ el.hidden = !tt.hasOnRequest; });
   document.querySelectorAll('[data-cart-send]').forEach(el=>{ el.disabled = ids.length === 0; });
+  document.dispatchEvent(new CustomEvent('cart:change'));
 }
 
 function cartApplyPromo(wrap){
@@ -163,7 +211,7 @@ function cartApplyPromo(wrap){
   const msgs = document.querySelectorAll('[data-cart-promo-msg]');
   const say = (txt, ok)=> msgs.forEach(m=>{ m.textContent = txt; m.classList.toggle('is-ok', ok); m.classList.toggle('is-err', !ok && !!txt); });
   if(!code){ cartSavePromo(''); cartRender(); say('', false); return; }
-  if(!CART_PROMOS[code]){ say(t('cart.promoInvalid'), false); return; }
+  if(!cartPromoRate(code)){ say(t('cart.promoInvalid'), false); return; }
   cartSavePromo(code);
   cartRender();
   say(t('cart.promoApplied'), true);
@@ -233,7 +281,15 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(sendBtn.disabled || Object.keys(cartGetItems()).length === 0) return;
       const msg = cartBuildMessage(cartGetForm());
       const waUrl = 'https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(msg);
-      gtag_report_conversion(waUrl, true, 'cart');
+      const ref = shBookingRef();
+      const items = cartGetItems(), tt = cartTotals();
+      cartTrack('begin_checkout', {
+        value: Math.round((tt.subtotal - tt.discount) * 100) / 100,
+        coupon: tt.promo || undefined,
+        booking_ref: ref,
+        items: Object.keys(items).filter(id=>CART_CATALOG[id]).map(id=>cartGaItem(id, items[id]))
+      });
+      gtag_report_conversion(waUrl, true, 'cart', ref);
       return;
     }
   });
@@ -270,11 +326,72 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const toggleBtn = document.querySelector('[data-cart-toggle]');
   if(drawer && toggleBtn){
     const closeBtns = drawer.querySelectorAll('[data-cart-close]');
-    const open = ()=>{ drawer.classList.add('is-open'); toggleBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
-    const close = ()=>{ drawer.classList.remove('is-open'); toggleBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+    const isOpen = ()=> drawer.classList.contains('is-open');
+    let opener = null;
+    const open = ()=>{
+      if(isOpen()) return;
+      opener = document.activeElement;
+      drawer.classList.add('is-open'); toggleBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden';
+      drawer.querySelector('.cart-drawer__close').focus({preventScroll:true});
+    };
+    const close = ()=>{
+      if(!isOpen()) return;
+      drawer.classList.remove('is-open'); toggleBtn.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+      const back = opener && opener.offsetParent !== null ? opener : toggleBtn;
+      back.focus({preventScroll:true});
+    };
     window.cartOpenDrawer = open;
-    toggleBtn.addEventListener('click', ()=> drawer.classList.contains('is-open') ? close() : open());
+    toggleBtn.addEventListener('click', ()=> isOpen() ? close() : open());
     closeBtns.forEach(b=> b.addEventListener('click', close));
-    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') close(); });
+    document.addEventListener('keydown', (e)=>{
+      if(!isOpen()) return;
+      if(e.key === 'Escape') close(); else shTrapFocus(drawer, e);
+    });
+    cartStickyBar(open);
   }
 });
+
+/* ---------------- Sticky booking bar (phones only, see CSS) ---------------- */
+// Replaces the floating buttons on small screens, so nothing sits on top of the
+// page's own buttons. The main button follows the visitor: open the booking if
+// the cart has something, else add this page's experience, else list them all.
+function cartStickyBar(openDrawer){
+  const bar = document.createElement('div');
+  bar.className = 'cta-bar';
+  const wa = document.createElement('a');
+  wa.className = 'cta-bar__wa';
+  wa.href = 'https://wa.me/'+WA_PHONE;
+  wa.target = '_blank'; wa.rel = 'noopener';
+  wa.textContent = 'WhatsApp';
+  const main = document.createElement('button');
+  main.type = 'button';
+  main.className = 'cta-bar__main';
+  const pageAdd = document.querySelector('.course-grid [data-cart-add]');
+  const pageIds = new Set([...document.querySelectorAll('.course-grid [data-cart-add]')].map(b=>b.dataset.cartAdd));
+  const pageId = pageIds.size === 1 && pageAdd ? pageAdd.dataset.cartAdd : null;
+  const label = ()=>{
+    const n = cartTotals().count;
+    main.textContent = n ? t('cta.view')+' ('+n+')' : t(pageId ? 'cta.bookThis' : 'cta.book');
+  };
+  main.addEventListener('click', ()=>{
+    if(!cartTotals().count){
+      if(!pageId){
+        const list = document.querySelector('.exp-grid');
+        if(list){ list.scrollIntoView({behavior:'smooth'}); return; }
+        const link = document.querySelector('.nav-links a[href$="experiences.html"]');
+        if(link){ location.href = link.href; return; }
+      } else cartAdd(pageId);
+    }
+    openDrawer();
+  });
+  document.addEventListener('cart:change', label);
+  label();
+  bar.appendChild(wa); bar.appendChild(main);
+  document.body.appendChild(bar);
+  document.body.classList.add('has-cta-bar');
+  // the homepage has its own booking form: step aside while it is on screen
+  const own = document.querySelector('.cart-inline');
+  if(own && 'IntersectionObserver' in window){
+    new IntersectionObserver(([en])=>{ bar.classList.toggle('is-away', en.isIntersecting); }).observe(own);
+  }
+}
