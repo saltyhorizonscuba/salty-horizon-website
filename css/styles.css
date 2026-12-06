@@ -1351,7 +1351,6 @@ main:focus{outline:0}
 @media (prefers-reduced-motion:reduce){.gallery-pause{display:none}}
 #gallery .gallery-track figure:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .cart-policy{font-size:.8rem;line-height:1.5;color:var(--muted);margin:0 0 .8rem}
-.cta-bar{display:none}
 
 /* ---------- Touch targets: 44px minimum on phones and touch screens ---------- */
 @media (max-width:760px),(pointer:coarse){
@@ -1364,15 +1363,4 @@ main:focus{outline:0}
   .btn--sm,.review-more{min-height:44px}
 }
 
-/* ---------- Sticky booking bar (phones): takes over from the floating buttons ---------- */
-@media (max-width:760px){
-  .has-cta-bar .fab{display:none}
-  .has-cta-bar--product .course-buttons a[href$="#bookForm"]{display:none}
-  .has-cta-bar{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:.6rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--navy);box-shadow:0 -10px 30px -12px rgba(5,18,24,.55);transition:transform .35s var(--ease),visibility .35s}
-  .cta-bar.is-away{transform:translateY(110%);visibility:hidden}
-  .cta-bar a,.cta-bar button{min-height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-  .cta-bar__wa{flex:0 0 38%;background:#25d366;color:#06351b}
-  .cta-bar__main{flex:1;background:var(--sand);color:#1a2c12}
-}
 .faq-section-note p a{color:var(--sand);text-decoration:underline;text-underline-offset:2px}
