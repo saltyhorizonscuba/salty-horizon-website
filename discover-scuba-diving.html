@@ -40,11 +40,11 @@
 <link rel="preload" as="image" href="images/intro-pool.webp?v=1" fetchpriority="high">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://wa.me">
-<link rel="preload" as="script" href="js/i18n-en.js?v=21">
-<link rel="preload" as="script" href="js/core.js?v=9">
+<link rel="preload" as="script" href="js/i18n-en.js?v=22">
+<link rel="preload" as="script" href="js/core.js?v=10">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=93">
+<link rel="stylesheet" href="css/styles.css?v=94">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -56,7 +56,7 @@
       "name":"Discover Scuba Diving in Tamarindo, Costa Rica",
       "description":"Try scuba diving for the first time in Tamarindo: no certification needed. Two privately guided ocean dives with a PADI instructor, from $195.",
       "inLanguage":"en",
-      "isPartOf":{"@type":"WebSite","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
+      "isPartOf":{"@type":"WebSite","@id":"https://www.saltyhorizondiving.com/#website","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
@@ -82,19 +82,22 @@
       }
     },
     {
-      "@type":"BreadcrumbList",
-      "itemListElement":[
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saltyhorizondiving.com/"},
-        {"@type":"ListItem","position":2,"name":"Discover Scuba Diving"}
-      ]
-    },
-    {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"Do I need experience to try scuba diving in Tamarindo?","acceptedAnswer":{"@type":"Answer","text":"No. The Discover Scuba Diving experience requires no prior certification or experience."}},
         {"@type":"Question","name":"What is Discover Scuba Diving, and how does it work?","acceptedAnswer":{"@type":"Answer","text":"It starts with a private briefing with a PADI instructor, followed by two guided dives of roughly 45 minutes to 1 hour each. A pool session is also possible on demand before heading out to the ocean."}},
         {"@type":"Question","name":"What's the minimum age to try scuba diving?","acceptedAnswer":{"@type":"Answer","text":"10 years old, for both the Discover Scuba Diving experience and the Open Water Diver course."}},
-        {"@type":"Question","name":"Do I need to be a strong swimmer to dive?","acceptedAnswer":{"@type":"Answer","text":"No competitive swimming ability is required; being comfortable in the water is enough."}}
+        {"@type":"Question","name":"Do I need to be a strong swimmer to dive?","acceptedAnswer":{"@type":"Answer","text":"No competitive swimming ability is required; being comfortable in the water is enough."}},
+        {"@type":"Question","name":"Where do we dive, and how deep?","acceptedAnswer":{"@type":"Answer","text":"At the Catalina Islands, about 40 minutes by boat from Tamarindo. For non-certified divers, depth is limited to 12 metres and your instructor adjusts it to what feels comfortable for you."}},
+        {"@type":"Question","name":"Can I dive with glasses?","acceptedAnswer":{"@type":"Answer","text":"Glasses do not fit under a mask, but contact lenses or a prescription dive mask both work well."}},
+        {"@type":"Question","name":"What comes next if I love it?","acceptedAnswer":{"@type":"Answer","text":"The PADI Open Water Diver course takes 3 days and certifies you to 18 metres. It starts at $540."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saltyhorizondiving.com/"},
+        {"@type":"ListItem","position":2,"name":"Discover Scuba Diving"}
       ]
     }
   ]
@@ -102,6 +105,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="header">
   <div class="container nav">
@@ -141,7 +145,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="pagehero pagehero--plain pagehero--mobile-plain">
   <div class="container pagehero__inner">
     <div class="crumbs"><a href="./">Home</a> / <span>Discover Scuba Diving</span></div>
@@ -252,6 +256,18 @@
         <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a4" id="dsd-q4"><span>Do I need to be a strong swimmer to dive?</span></button></h3>
         <div class="faq-a" id="dsd-a4" role="region" aria-labelledby="dsd-q4" hidden><p>No competitive swimming ability is required; being comfortable in the water is enough.</p></div>
       </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a5" id="dsd-q5"><span>Where do we dive, and how deep?</span></button></h3>
+        <div class="faq-a" id="dsd-a5" role="region" aria-labelledby="dsd-q5" hidden><p>At the Catalina Islands, about 40 minutes by boat from Tamarindo. For non-certified divers, depth is limited to 12 metres and your instructor adjusts it to what feels comfortable for you.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a6" id="dsd-q6"><span>Can I dive with glasses?</span></button></h3>
+        <div class="faq-a" id="dsd-a6" role="region" aria-labelledby="dsd-q6" hidden><p>Glasses do not fit under a mask, but contact lenses or a prescription dive mask both work well.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" data-faq-toggle aria-expanded="false" aria-controls="dsd-a7" id="dsd-q7"><span>What comes next if I love it?</span></button></h3>
+        <div class="faq-a" id="dsd-a7" role="region" aria-labelledby="dsd-q7" hidden><p>The PADI Open Water Diver course takes 3 days and certifies you to 18 metres. It starts at $540.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -303,16 +319,17 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Estimated total</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Some items are priced on request and will be confirmed on WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Preferred date</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Your name</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
-    <div class="field"><label data-i18n="book.fmsg">Anything else?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Preferred date</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Your name</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="First &amp; last name"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">Anything else?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Level, questions, special requests…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%. Less than 72 hours before or no-show: no refund.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Send booking on WhatsApp</button>
   </div>
 </div>
 
-<script src="js/i18n-en.js?v=21"></script>
-<script src="js/core.js?v=9"></script>
-<script src="js/cart.js?v=3"></script>
+<script src="js/i18n-en.js?v=22"></script>
+<script src="js/core.js?v=10"></script>
+<script src="js/cart.js?v=4"></script>
 <script src="js/consent.js?v=1" defer></script>
 </body>
 </html>

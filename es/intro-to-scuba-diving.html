@@ -40,11 +40,11 @@
 <link rel="preload" as="image" href="../images/dsd.webp?v=1" fetchpriority="high">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://wa.me">
-<link rel="preload" as="script" href="../js/i18n-es.js?v=21">
-<link rel="preload" as="script" href="../js/core.js?v=9">
+<link rel="preload" as="script" href="../js/i18n-es.js?v=22">
+<link rel="preload" as="script" href="../js/core.js?v=10">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../css/styles.css?v=93">
+<link rel="stylesheet" href="../css/styles.css?v=94">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -56,7 +56,7 @@
       "name":"Iniciación al buceo en piscina en Tamarindo",
       "description":"Una iniciación privada al buceo en piscina en Tamarindo: aprende las bases con un instructor PADI en un entorno tranquilo y seguro. Desde $80, a partir de 10 años.",
       "inLanguage":"es",
-      "isPartOf":{"@type":"WebSite","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
+      "isPartOf":{"@type":"WebSite","@id":"https://www.saltyhorizondiving.com/#website","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
@@ -93,6 +93,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="header">
   <div class="container nav">
@@ -110,7 +111,7 @@
             <a href="intro-to-scuba-diving.html" data-i18n="card.intro.t">Iniciación al buceo (piscina)</a>
             <a href="discover-scuba-diving.html" data-i18n="card.discover.t">Bautismo de buceo</a>
             <a href="fun-dive-catalina-islands.html">Fun Dive · Las Catalinas</a>
-            <a href="fun-dive-bat-islands.html">Fun Dive · Bat Islands</a>
+            <a href="fun-dive-bat-islands.html">Fun Dive · Islas Murciélago</a>
             <a href="snorkeling-tamarindo.html" data-i18n="card.snorkel.t">Snorkeling</a>
             <a href="padi-courses.html" data-i18n="card.courses.t">Cursos PADI</a>
           </div>
@@ -132,7 +133,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="pagehero pagehero--plain pagehero--mobile-plain">
   <div class="container pagehero__inner">
     <div class="crumbs"><a href="./">Inicio</a> / <span>Iniciación al buceo (piscina)</span></div>
@@ -205,6 +206,14 @@
     <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,100 L0,100 Z"></path></svg>
   </div>
 </section>
+<section class="section section--deep faq-section-note">
+  <div class="container">
+    <div class="title-block center" data-reveal style="margin-bottom:0">
+      <h2 class="h-title">Después de la piscina</h2>
+      <p class="muted" style="margin-top:1rem">Si quieres probar el océano, el <a href="discover-scuba-diving.html">bautismo de buceo</a> incluye dos inmersiones guiadas en privado, sin certificación. El <a href="padi-courses.html">curso PADI Open Water Diver</a> es el paso siguiente.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -252,16 +261,17 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Total estimado</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Algunos elementos son a consultar y se confirmarán por WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Fecha preferida</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Tu nombre</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
-    <div class="field"><label data-i18n="book.fmsg">¿Algo más?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, peticiones especiales…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Fecha preferida</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Tu nombre</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">¿Algo más?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, peticiones especiales…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">Un depósito confirma tu reserva (el importe depende de la actividad). Cancelación 7 días o más antes: reembolso del 100 %. De 3 a 6 días antes: 50 %. Menos de 72 horas antes o si no te presentas: sin reembolso.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Enviar reserva por WhatsApp</button>
   </div>
 </div>
 
-<script src="../js/i18n-es.js?v=21"></script>
-<script src="../js/core.js?v=9"></script>
-<script src="../js/cart.js?v=3"></script>
+<script src="../js/i18n-es.js?v=22"></script>
+<script src="../js/core.js?v=10"></script>
+<script src="../js/cart.js?v=4"></script>
 <script src="../js/consent.js?v=1" defer></script>
 </body>
 </html>

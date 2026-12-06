@@ -39,11 +39,11 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://wa.me">
-<link rel="preload" as="script" href="../js/i18n-es.js?v=21">
-<link rel="preload" as="script" href="../js/core.js?v=9">
+<link rel="preload" as="script" href="../js/i18n-es.js?v=22">
+<link rel="preload" as="script" href="../js/core.js?v=10">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../css/styles.css?v=93">
+<link rel="stylesheet" href="../css/styles.css?v=94">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -55,7 +55,7 @@
       "name":"Experiencias de buceo en Tamarindo",
       "description":"Buceo privado en Tamarindo: bautismo de buceo, inmersiones en las Islas Catalinas y Bat Island, cursos PADI y snorkel.",
       "inLanguage":"es",
-      "isPartOf":{"@type":"WebSite","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
+      "isPartOf":{"@type":"WebSite","@id":"https://www.saltyhorizondiving.com/#website","url":"https://www.saltyhorizondiving.com/","name":"Salty Horizon Exclusive Scuba Diving"},
       "about":{"@id":"https://www.saltyhorizondiving.com/#business","name":"Salty Horizon Exclusive Scuba Diving"}
     },
     {
@@ -71,7 +71,7 @@
         {"@type":"ListItem","position":1,"name":"Iniciación al Buceo (piscina)","url":"https://www.saltyhorizondiving.com/es/intro-to-scuba-diving.html"},
         {"@type":"ListItem","position":2,"name":"Bautismo de Buceo","url":"https://www.saltyhorizondiving.com/es/discover-scuba-diving.html"},
         {"@type":"ListItem","position":3,"name":"Fun Dive · Las Catalinas","url":"https://www.saltyhorizondiving.com/es/fun-dive-catalina-islands.html"},
-        {"@type":"ListItem","position":4,"name":"Fun Dive · Bat Islands","url":"https://www.saltyhorizondiving.com/es/fun-dive-bat-islands.html"},
+        {"@type":"ListItem","position":4,"name":"Fun Dive · Islas Murciélago","url":"https://www.saltyhorizondiving.com/es/fun-dive-bat-islands.html"},
         {"@type":"ListItem","position":5,"name":"Snorkel","url":"https://www.saltyhorizondiving.com/es/snorkeling-tamarindo.html"},
         {"@type":"ListItem","position":6,"name":"Cursos PADI","url":"https://www.saltyhorizondiving.com/es/padi-courses.html"}
       ]
@@ -81,6 +81,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Ir al contenido</a>
 
 <header class="header">
   <div class="container nav">
@@ -98,7 +99,7 @@
             <a href="intro-to-scuba-diving.html" data-i18n="card.intro.t">Iniciación al buceo (piscina)</a>
             <a href="discover-scuba-diving.html" data-i18n="card.discover.t">Bautismo de buceo</a>
             <a href="fun-dive-catalina-islands.html" data-i18n="card.catalinas.t">Fun Dive · Las Catalinas</a>
-            <a href="fun-dive-bat-islands.html" data-i18n="card.bat.t">Fun Dive · Bat Islands</a>
+            <a href="fun-dive-bat-islands.html" data-i18n="card.bat.t">Fun Dive · Islas Murciélago</a>
             <a href="snorkeling-tamarindo.html" data-i18n="card.snorkel.t">Snorkeling</a>
             <a href="padi-courses.html" data-i18n="card.courses.t">Cursos PADI</a>
           </div>
@@ -120,7 +121,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="pagehero pagehero--plain">
   <div class="container pagehero__inner">
     <div class="crumbs"><a href="./">Inicio</a> / <span data-i18n="nav.experiences">Experiencias</span></div>
@@ -138,7 +139,7 @@
 
 <section class="section" style="padding-top:2rem">
   <div class="container">
-    <p class="lead center" style="max-width:820px;margin:0 auto 1rem" data-reveal data-i18n="exp.page.intro">100 % privado, 100 % flexible. Gracias a alianzas de confianza con centros seleccionados, adaptamos lugares, horarios y formatos a ti, y cada salida incluye fotos y videos sin editar.</p>
+    <p class="lead center" style="max-width:820px;margin:0 auto 1rem" data-reveal data-i18n="exp.page.intro">100 % privado, 100 % flexible. Gracias a alianzas de confianza con centros seleccionados, adaptamos lugares, horarios y formatos a ti, y cada salida incluye fotos y videos.</p>
     <p class="center muted" style="max-width:820px;margin:0 auto 1.8rem" data-reveal><a href="private-charters.html" data-i18n="exp.charterLink">¿Quieres el barco solo para ti? Descubre nuestros charters privados</a></p>
 
     <div class="exp-grid">
@@ -176,10 +177,10 @@
         </div>
       </div>
       <div class="exp-card" data-reveal>
-        <a class="exp-card__cover" href="fun-dive-bat-islands.html" data-i18n-aria="card.bat.t" aria-label="Fun Dive · Bat Islands"></a>
+        <a class="exp-card__cover" href="fun-dive-bat-islands.html" data-i18n-aria="card.bat.t" aria-label="Fun Dive · Islas Murciélago"></a>
         <span class="tag season" data-i18n="label.season">Mayo–Nov</span>
-        <picture><source type="image/webp" srcset="../images/bull-shark-card.webp?v=5 900w, ../images/bull-shark.webp?v=5 1000w" sizes="(min-width:981px) 398px, (min-width:561px) 46vw, 92vw"><img loading="lazy" src="../images/bull-shark.jpg?v=6" srcset="../images/bull-shark-card.jpg?v=5 900w, ../images/bull-shark.jpg?v=6 1000w" sizes="(min-width:981px) 398px, (min-width:561px) 46vw, 92vw" width="1000" height="1222" alt="Tiburón toro en Bat Islands, Costa Rica: buceo avanzado"></picture>
-        <div class="exp-card__body"><h3 data-i18n="card.bat.t">Fun Dive · Bat Islands</h3><p data-i18n="card.bat.d">Las Islas Murciélagos, frente al Parque Nacional Santa Rosa (Guanacaste), ofrecen una de las inmersiones más míticas de Costa Rica. Accesibles de mayo a noviembre, permiten a los buzos experimentados observar los impresionantes tiburones toro en su hábitat natural. Una experiencia intensa en el corazón de una vida marina excepcional.</p>
+        <picture><source type="image/webp" srcset="../images/bull-shark-card.webp?v=5 900w, ../images/bull-shark.webp?v=5 1000w" sizes="(min-width:981px) 398px, (min-width:561px) 46vw, 92vw"><img loading="lazy" src="../images/bull-shark.jpg?v=6" srcset="../images/bull-shark-card.jpg?v=5 900w, ../images/bull-shark.jpg?v=6 1000w" sizes="(min-width:981px) 398px, (min-width:561px) 46vw, 92vw" width="1000" height="1222" alt="Tiburón toro en las Islas Murciélago, Costa Rica: buceo avanzado"></picture>
+        <div class="exp-card__body"><h3 data-i18n="card.bat.t">Fun Dive · Islas Murciélago</h3><p data-i18n="card.bat.d">Las Islas Murciélagos, frente al Parque Nacional Santa Rosa (Guanacaste), ofrecen una de las inmersiones más míticas de Costa Rica. Accesibles de mayo a noviembre, permiten a los buzos experimentados observar los impresionantes tiburones toro en su hábitat natural. Una experiencia intensa en el corazón de una vida marina excepcional.</p>
           <div class="exp-card__actions">
             <span class="price" data-i18n="price.contact">Contáctanos</span>
             <button type="button" class="cart-add-btn" data-cart-add="bat"><span data-cart-label data-i18n="cart.add">Añadir al carrito</span></button>
@@ -258,16 +259,17 @@
       <div class="cart-drawer__row cart-drawer__row--total"><span data-i18n="cart.total">Total estimado</span><span data-cart-total>$0.00</span></div>
     </div>
     <p class="cart-drawer__note" data-cart-onrequest hidden data-i18n="cart.onRequestNote">Algunos elementos son a consultar y se confirmarán por WhatsApp.</p>
-    <div class="field"><label data-i18n="book.fdate">Fecha preferida</label><input type="date" name="cartDate"></div>
-    <div class="field"><label data-i18n="book.fname">Tu nombre</label><input type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
-    <div class="field"><label data-i18n="book.fmsg">¿Algo más?</label><textarea name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, solicitudes especiales…"></textarea></div>
+    <div class="field"><label for="drawer-date" data-i18n="book.fdate">Fecha preferida</label><input id="drawer-date" type="date" name="cartDate"></div>
+    <div class="field"><label for="drawer-name" data-i18n="book.fname">Tu nombre</label><input id="drawer-name" type="text" name="cartName" data-i18n-ph="book.fnamePh" placeholder="Nombre y apellido"></div>
+    <div class="field"><label for="drawer-note" data-i18n="book.fmsg">¿Algo más?</label><textarea id="drawer-note" name="cartNote" rows="2" data-i18n-ph="book.fmsgPh" placeholder="Nivel, preguntas, solicitudes especiales…"></textarea></div>
+    <p class="cart-policy" data-i18n="cart.policy">Un depósito confirma tu reserva (el importe depende de la actividad). Cancelación 7 días o más antes: reembolso del 100 %. De 3 a 6 días antes: 50 %. Menos de 72 horas antes o si no te presentas: sin reembolso.</p>
     <button type="button" class="btn btn--wa btn--block btn--lg" data-cart-send data-i18n="book.submit">Enviar reserva por WhatsApp</button>
   </div>
 </div>
 
-<script src="../js/i18n-es.js?v=21"></script>
-<script src="../js/core.js?v=9"></script>
-<script src="../js/cart.js?v=3"></script>
+<script src="../js/i18n-es.js?v=22"></script>
+<script src="../js/core.js?v=10"></script>
+<script src="../js/cart.js?v=4"></script>
 <script src="../js/consent.js?v=1" defer></script>
 </body>
 </html>

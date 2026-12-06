@@ -715,6 +715,7 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;color:var(--ink);fon
 .faq-item:first-child{border-top:1px solid #e7ddc7}
 .faq-q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;width:100%;padding:1.2rem 0;font-family:var(--font-display);font-weight:700;font-size:1.02rem;color:var(--ink)}
 .section--deep .faq-q{color:#fff}
+.section--deep .faq-a p{color:#cdd9de}
 .faq-q:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 .faq-q::after{content:"+";flex-shrink:0;font-weight:800;font-size:1.2rem;color:var(--teal)}
 .faq-q.is-open::after{content:"\2212"}
@@ -991,7 +992,7 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;color:var(--ink);fon
 /* ---------- Journal (blog index) — bento layout, brand palette ---------- */
 .journal-hero{padding:clamp(7rem,14vw,9.5rem) 0 clamp(1.6rem,3vw,2.2rem);background:var(--navy)}
 .journal-hero__row{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
-.journal-hero__kicker{display:block;font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua);margin-bottom:.6rem}
+.journal-hero__kicker{display:block;font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua-bright);margin-bottom:.6rem}
 .journal-hero__title{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.95;color:#fff;letter-spacing:-.01em}
 .journal-hero .btn{flex:none}
 
@@ -1007,7 +1008,7 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;color:var(--ink);fon
 .journal-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,39,51,0) 45%,rgba(8,28,37,.92) 100%)}
 /* Category pill, top-left corner — color keyed to topic so the grid reads at a glance */
 .journal-card__cat{position:absolute;top:1.1rem;left:1.1rem;z-index:2;font-family:var(--font-display);font-weight:700;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:.42rem .85rem;border-radius:6px;background:var(--deep);color:#fff}
-.journal-cat--marine-life{background:var(--aqua);color:#fff}
+.journal-cat--marine-life{background:var(--teal);color:#fff}
 .journal-cat--marine-science{background:var(--teal);color:#fff}
 .journal-cat--photography{background:var(--aqua-bright);color:var(--ink)}
 .journal-card__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.4rem}
@@ -1077,7 +1078,7 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;color:var(--ink);fon
 
 .beach-facts{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:1.1rem 0 1.3rem;padding:1rem 1.2rem;background:var(--cream);border-radius:var(--radius-sm);border:1px solid #e2d9c4}
 .beach-facts li{display:flex;align-items:flex-start;gap:.7rem;font-size:.92rem;color:var(--text);line-height:1.45}
-.beach-facts svg{flex:none;width:18px;height:18px;margin-top:.15rem;color:var(--aqua)}
+.beach-facts svg{flex:none;width:18px;height:18px;margin-top:.15rem;color:var(--teal)}
 .beach-facts b{color:var(--ink);font-weight:600}
 
 /* ============ PADI COURSES: AT-A-GLANCE ANSWER ============ */
@@ -1181,3 +1182,41 @@ body:has(.courses-layout){overflow-x:clip}
 .map-consent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:320px;padding:1.5rem;text-align:center;background:rgba(255,255,255,.06);color:#dce7eb}
 .map-consent p{margin:0;max-width:44ch}
 .map-consent a{color:var(--sand);text-decoration:underline;font-size:.85rem}
+
+/* ---------- Accessibility: skip link, slideshow pause, booking terms ---------- */
+.skip-link{position:fixed;left:12px;top:12px;z-index:10001;background:var(--sand);color:#1a2c12;font-family:var(--font-display);font-weight:700;font-size:.85rem;padding:.8rem 1.1rem;border-radius:8px;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+main:focus{outline:0}
+.gallery-pause{display:none}
+@media (min-width:761px){
+  .gallery-pause{display:block;margin:1rem auto 0;min-height:44px;padding:.5rem 1.2rem;background:transparent;border:1.5px solid var(--teal);border-radius:999px;color:var(--teal);font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .gallery-pause:hover{background:rgba(31,163,181,.08)}
+}
+@media (prefers-reduced-motion:reduce){.gallery-pause{display:none}}
+#gallery .gallery-track figure:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cart-policy{font-size:.8rem;line-height:1.5;color:var(--muted);margin:0 0 .8rem}
+.cta-bar{display:none}
+
+/* ---------- Touch targets: 44px minimum on phones and touch screens ---------- */
+@media (max-width:760px),(pointer:coarse){
+  .cart-toggle{width:44px;height:44px}
+  .burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .exp-card .cart-add-btn,.cart-add-btn--pricerow{min-height:44px}
+  .cart-item__qty button{width:44px;height:44px;font-size:1.1rem}
+  .cart-item__remove,.cart-drawer__close{min-width:44px;min-height:44px}
+  .cart-promo__form .btn,.cart-promo__form input{min-height:44px}
+  .btn--sm,.review-more{min-height:44px}
+}
+
+/* ---------- Sticky booking bar (phones): takes over from the floating buttons ---------- */
+@media (max-width:760px){
+  .has-cta-bar .fab{display:none}
+  .has-cta-bar--product .course-buttons a[href$="#bookForm"]{display:none}
+  .has-cta-bar{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:.6rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--navy);box-shadow:0 -10px 30px -12px rgba(5,18,24,.55);transition:transform .35s var(--ease),visibility .35s}
+  .cta-bar.is-away{transform:translateY(110%);visibility:hidden}
+  .cta-bar a,.cta-bar button{min-height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .cta-bar__wa{flex:0 0 38%;background:#25d366;color:#06351b}
+  .cta-bar__main{flex:1;background:var(--sand);color:#1a2c12}
+}
+.faq-section-note p a{color:var(--sand);text-decoration:underline;text-underline-offset:2px}
