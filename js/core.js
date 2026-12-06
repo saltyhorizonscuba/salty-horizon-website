@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const a = e.target.closest('a[href^="https://wa.me/"]');
     if(!a) return;
     e.preventDefault();
-    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : a.closest('.cta-bar') ? 'sticky_bar' : 'inline_link');
+    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : 'inline_link');
   });
 
   // generic "book this experience" links: prefill select + scroll

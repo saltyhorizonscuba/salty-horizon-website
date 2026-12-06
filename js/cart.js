@@ -202,7 +202,6 @@ function cartRender(){
   document.querySelectorAll('[data-cart-totals]').forEach(el=>{ el.hidden = tt.subtotal === 0; });
   document.querySelectorAll('[data-cart-onrequest]').forEach(el=>{ el.hidden = !tt.hasOnRequest; });
   document.querySelectorAll('[data-cart-send]').forEach(el=>{ el.disabled = ids.length === 0; });
-  document.dispatchEvent(new CustomEvent('cart:change'));
 }
 
 function cartApplyPromo(wrap){
@@ -347,52 +346,5 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(!isOpen()) return;
       if(e.key === 'Escape') close(); else shTrapFocus(drawer, e);
     });
-    cartStickyBar(open);
   }
 });
-
-/* ---------------- Sticky booking bar (phones only, see CSS) ---------------- */
-// Replaces the floating buttons on small screens, so nothing sits on top of the
-// page's own buttons. The main button follows the visitor: open the booking if
-// the cart has something, else add this page's experience, else list them all.
-function cartStickyBar(openDrawer){
-  const bar = document.createElement('div');
-  bar.className = 'cta-bar';
-  const wa = document.createElement('a');
-  wa.className = 'cta-bar__wa';
-  wa.href = 'https://wa.me/'+WA_PHONE;
-  wa.target = '_blank'; wa.rel = 'noopener';
-  wa.textContent = 'WhatsApp';
-  const main = document.createElement('button');
-  main.type = 'button';
-  main.className = 'cta-bar__main';
-  const pageAdd = document.querySelector('.course-grid [data-cart-add]');
-  const pageIds = new Set([...document.querySelectorAll('.course-grid [data-cart-add]')].map(b=>b.dataset.cartAdd));
-  const pageId = pageIds.size === 1 && pageAdd ? pageAdd.dataset.cartAdd : null;
-  const label = ()=>{
-    const n = cartTotals().count;
-    main.textContent = n ? t('cta.view')+' ('+n+')' : t(pageId ? 'cta.bookThis' : 'cta.book');
-  };
-  main.addEventListener('click', ()=>{
-    if(!cartTotals().count){
-      if(!pageId){
-        const list = document.querySelector('.exp-grid');
-        if(list){ list.scrollIntoView({behavior:'smooth'}); return; }
-        const link = document.querySelector('.nav-links a[href$="experiences.html"]');
-        if(link){ location.href = link.href; return; }
-      } else cartAdd(pageId);
-    }
-    openDrawer();
-  });
-  document.addEventListener('cart:change', label);
-  label();
-  bar.appendChild(wa); bar.appendChild(main);
-  document.body.appendChild(bar);
-  document.body.classList.add('has-cta-bar');
-  if(pageId) document.body.classList.add('has-cta-bar--product');
-  // the homepage has its own booking form: step aside while it is on screen
-  const own = document.querySelector('.cart-inline');
-  if(own && 'IntersectionObserver' in window){
-    new IntersectionObserver(([en])=>{ bar.classList.toggle('is-away', en.isIntersecting); }).observe(own);
-  }
-}
