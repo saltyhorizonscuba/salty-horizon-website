@@ -326,7 +326,7 @@ const I18N_DATA = {
 
     'exp.page.h1':'Experiencias de buceo en Tamarindo, Costa Rica',
     'exp.page.badge1':'Instructores certificados PADI','exp.page.badge2':'12+ años de experiencia en buceo','exp.page.badge3':'Equipo local en Tamarindo','exp.page.badge4':'Trilingüe: EN · FR · ES','exp.page.badge5':'Reseñas de 5 estrellas','exp.page.badge6':'Guía privada',
-    'exp.page.intro':'100 % privado, 100 % flexible. Gracias a alianzas de confianza con centros seleccionados, adaptamos lugares, horarios y formatos a ti, y cada salida incluye fotos y videos sin editar.',
+    'exp.page.intro':'100 % privado, 100 % flexible. Gracias a alianzas de confianza con centros seleccionados, adaptamos lugares, horarios y formatos a ti, y cada salida incluye fotos y videos.',
     'exp.guide.h2':'¿Qué experiencia de buceo es la tuya?',
     'exp.guide.p1':'Bucear desde Tamarindo no es una sola salida. Lo que haces depende de si ya has respirado bajo el agua, de la temporada en la que vienes y del tiempo que tienes.',
     'exp.guide.c1t':'¿Nunca has buceado?',
@@ -337,7 +337,7 @@ const I18N_DATA = {
     'exp.guide.c3d':'El <a href="snorkeling-tamarindo.html">snorkel en las Catalinas</a> son dos sesiones guiadas de 45 minutos a una hora, abiertas a todos.',
     'exp.guide.c4t':'¿Quieres certificarte?',
     'exp.guide.c4d':'Los <a href="padi-courses.html">cursos PADI</a> van de Open Water a Advanced Open Water.',
-    'exp.guide.p5':'Cada salida es privada e incluye fotos y videos sin editar. Si no sabes cuál te conviene, <a href="https://wa.me/50687759641">escríbenos por WhatsApp</a> y te lo decimos.',
+    'exp.guide.p5':'Cada salida es privada e incluye fotos y videos. Si no sabes cuál te conviene, <a href="https://wa.me/50687759641">escríbenos por WhatsApp</a> y te lo decimos.',
     'exp.incl.dives':'inmersiones guiadas','exp.incl.gear':'Todo el equipo de buceo incluido','exp.incl.snacks':'Snacks y bebidas incluidos','exp.incl.private':'Experiencia 100 % privada','exp.incl.photos':'Fotos y videos incluidos','exp.incl.pool':'Sesión privada en piscina incluida','exp.incl.certonly':'Solo para buceadores certificados','exp.incl.advancedOnly':'Solo para buceadores Advanced Open Water','exp.whatsIncluded':'Qué incluye',
     'exp.discover.faqLink':'Preguntas frecuentes sobre el buceo para principiantes','exp.catalinas.faqLink':'Más información sobre el buceo en las Islas Catalinas','exp.bat.faqLink':'Preguntas sobre el buceo con tiburones toro en las Islas Murciélago',
     'cta.learn':'Saber más',

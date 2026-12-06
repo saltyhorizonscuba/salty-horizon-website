@@ -326,7 +326,7 @@ const I18N_DATA = {
 
     'exp.page.h1':'Expériences de plongée sous-marine à Tamarindo, Costa Rica',
     'exp.page.badge1':'Instructeurs certifiés PADI','exp.page.badge2':'12+ ans d\'expérience en plongée','exp.page.badge3':'Équipe locale basée à Tamarindo','exp.page.badge4':'Trilingue : EN · FR · ES','exp.page.badge5':'Avis 5 étoiles','exp.page.badge6':'Guidage privé',
-    'exp.page.intro':'100 % privé, 100 % flexible. Grâce à nos partenariats de confiance avec des centres sélectionnés, nous adaptons lieux, horaires et formats à vous, et chaque sortie inclut des photos et vidéos non retouchées.',
+    'exp.page.intro':'100 % privé, 100 % flexible. Grâce à nos partenariats de confiance avec des centres sélectionnés, nous adaptons lieux, horaires et formats à vous, et chaque sortie inclut des photos et vidéos.',
     'exp.guide.h2':'Quelle expérience de plongée est faite pour vous ?',
     'exp.guide.p1':'Plonger depuis Tamarindo, ce n\'est pas une seule sortie. Ce que vous faites dépend de votre expérience sous l\'eau, de la saison de votre venue et du temps dont vous disposez.',
     'exp.guide.c1t':'Jamais plongé ?',
@@ -337,7 +337,7 @@ const I18N_DATA = {
     'exp.guide.c3d':'Le <a href="snorkeling-tamarindo.html">snorkeling aux Catalinas</a>, ce sont deux sessions guidées de 45 minutes à une heure, ouvertes à tous.',
     'exp.guide.c4t':'Envie de vous certifier ?',
     'exp.guide.c4d':'Les <a href="padi-courses.html">formations PADI</a> vont de l\'Open Water à l\'Advanced Open Water.',
-    'exp.guide.p5':'Chaque sortie est privée et inclut photos et vidéos non retouchées. Si vous hésitez, <a href="https://wa.me/50687759641">écrivez-nous sur WhatsApp</a> et nous vous dirons ce qui convient.',
+    'exp.guide.p5':'Chaque sortie est privée et inclut photos et vidéos. Si vous hésitez, <a href="https://wa.me/50687759641">écrivez-nous sur WhatsApp</a> et nous vous dirons ce qui convient.',
     'exp.incl.dives':'plongées guidées','exp.incl.gear':'Tout l’équipement de plongée inclus','exp.incl.snacks':'Snacks & boissons inclus','exp.incl.private':'Expérience 100 % privée','exp.incl.photos':'Photos & vidéos incluses','exp.incl.pool':'Séance privée en piscine incluse','exp.incl.certonly':'Réservé aux plongeurs certifiés','exp.incl.advancedOnly':'Réservé aux plongeurs Advanced Open Water','exp.whatsIncluded':'Ce qui est inclus',
     'exp.discover.faqLink':'Questions fréquentes sur la plongée pour débutants','exp.catalinas.faqLink':'En savoir plus sur la plongée aux îles Catalinas','exp.bat.faqLink':'Questions sur la plongée avec les requins-taureaux aux îles Murciélago',
     'cta.learn':'En savoir plus',
