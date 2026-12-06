@@ -146,7 +146,7 @@ const I18N_DATA = {
     'a11y.play':'Resume slideshow',
     'a11y.less':'Remove one person',
     'a11y.more':'Add one person',
-    'cart.policy':'A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%.',
+    'cart.policy':'A deposit confirms your booking (the amount depends on the activity). Cancel 7 days or more before: 100% refund. 3 to 6 days before: 50%. Less than 72 hours before or no-show: no refund.',
     'cta.book':'Book a dive',
     'cta.bookThis':'Book this experience',
     'cta.view':'My booking',

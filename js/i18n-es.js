@@ -146,7 +146,7 @@ const I18N_DATA = {
     'a11y.play':'Reanudar el carrusel',
     'a11y.less':'Quitar una persona',
     'a11y.more':'Añadir una persona',
-    'cart.policy':'Un depósito confirma tu reserva (el importe depende de la actividad). Cancelación 7 días o más antes: reembolso del 100 %. De 3 a 6 días antes: 50 %.',
+    'cart.policy':'Un depósito confirma tu reserva (el importe depende de la actividad). Cancelación 7 días o más antes: reembolso del 100 %. De 3 a 6 días antes: 50 %. Menos de 72 horas antes o si no te presentas: sin reembolso.',
     'cta.book':'Reservar',
     'cta.bookThis':'Reservar esta actividad',
     'cta.view':'Mi reserva',

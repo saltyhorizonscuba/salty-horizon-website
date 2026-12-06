@@ -389,6 +389,7 @@ function cartStickyBar(openDrawer){
   bar.appendChild(wa); bar.appendChild(main);
   document.body.appendChild(bar);
   document.body.classList.add('has-cta-bar');
+  if(pageId) document.body.classList.add('has-cta-bar--product');
   // the homepage has its own booking form: step aside while it is on screen
   const own = document.querySelector('.cart-inline');
   if(own && 'IntersectionObserver' in window){

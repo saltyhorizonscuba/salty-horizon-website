@@ -1367,6 +1367,7 @@ main:focus{outline:0}
 /* ---------- Sticky booking bar (phones): takes over from the floating buttons ---------- */
 @media (max-width:760px){
   .has-cta-bar .fab{display:none}
+  .has-cta-bar--product .course-buttons a[href$="#bookForm"]{display:none}
   .has-cta-bar{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:.6rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--navy);box-shadow:0 -10px 30px -12px rgba(5,18,24,.55);transition:transform .35s var(--ease),visibility .35s}
   .cta-bar.is-away{transform:translateY(110%);visibility:hidden}
@@ -1374,3 +1375,4 @@ main:focus{outline:0}
   .cta-bar__wa{flex:0 0 38%;background:#25d366;color:#06351b}
   .cta-bar__main{flex:1;background:var(--sand);color:#1a2c12}
 }
+.faq-section-note p a{color:var(--sand);text-decoration:underline;text-underline-offset:2px}

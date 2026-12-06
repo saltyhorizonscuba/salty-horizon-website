@@ -146,7 +146,7 @@ const I18N_DATA = {
     'a11y.play':'Relancer le défilement',
     'a11y.less':'Retirer une personne',
     'a11y.more':'Ajouter une personne',
-    'cart.policy':'Un acompte confirme votre réservation (son montant dépend de l’activité). Annulation 7 jours ou plus avant : remboursement à 100 %. De 3 à 6 jours avant : 50 %.',
+    'cart.policy':'Un acompte confirme votre réservation (son montant dépend de l’activité). Annulation 7 jours ou plus avant : remboursement à 100 %. De 3 à 6 jours avant : 50 %. Moins de 72 h avant ou en cas d’absence : aucun remboursement.',
     'cta.book':'Réserver',
     'cta.bookThis':'Réserver cette activité',
     'cta.view':'Ma réservation',
