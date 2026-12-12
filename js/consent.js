@@ -1,6 +1,7 @@
 /* Cookie consent (Google Consent Mode v2) + click-to-load Google Map.
-   The gtag snippet in each page <head> sets every consent signal to "denied" by default
-   and restores a previous "granted" choice. This file shows the banner, stores the choice
+   The gtag snippet in each page <head> grants consent by default, except in the EU/EEA,
+   UK and Switzerland (Consent Mode "region") where it is denied; it also restores a previous choice.
+   This file shows the banner, stores the choice
    and sends the update to Google. Nothing here is loaded from a third party. */
 (function(){
   'use strict';

@@ -1315,13 +1315,13 @@ body:has(.courses-layout){overflow-x:clip}
 .footer-partner--row .partner-details{text-align:center}
 
 /* ---------- Cookie consent banner, legal footer links, privacy page, click-to-load map ---------- */
-.consent{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:10000;max-width:660px;margin:0 auto;background:#0a2733;color:#dce7eb;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 18px 50px -12px rgba(0,0,0,.65);display:flex;gap:.9rem 1.2rem;align-items:center;flex-wrap:wrap;font-size:.88rem;line-height:1.5}
-.consent p{margin:0;flex:1 1 260px}
+.consent{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:10000;max-width:320px;background:rgba(10,39,51,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#eaf2f5;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.5rem .65rem;box-shadow:none;display:flex;gap:.45rem .7rem;align-items:center;flex-wrap:wrap;font-size:.66rem;line-height:1.35}
+.consent p{margin:0;flex:1 1 100%}
 .consent a{color:var(--sand);text-decoration:underline}
-.consent__btns{display:flex;gap:.6rem;flex:0 0 auto}
-.consent__btn{font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:.7rem 1.2rem;min-height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.consent__btns{display:flex;gap:.45rem;flex:0 0 auto}
+.consent__btn{font-family:var(--font-display);font-weight:700;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;padding:.25rem .65rem;min-height:26px;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
 .consent__btn--ok{background:var(--sand);border-color:var(--sand);color:#1a2c12}
-@media (max-width:560px){.consent__btns{width:100%}.consent__btn{flex:1}}
+@media (max-width:560px){.consent{right:auto;max-width:calc(100% - 96px);bottom:max(10px,env(safe-area-inset-bottom,0px))}}
 .footer-legal{text-align:center;font-size:.8rem;margin:1rem 0 0;color:#9fb6bf}
 .footer-legal a,.footer-legal button{color:#cdd9de;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 .legal{padding-top:9rem}
