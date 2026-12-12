@@ -6,8 +6,9 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag("consent", "default", {ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied", analytics_storage:"denied", wait_for_update:500});
-  try{ if(localStorage.getItem("sh_consent")==="granted") gtag("consent", "update", {ad_storage:"granted", ad_user_data:"granted", ad_personalization:"granted", analytics_storage:"granted"}); }catch(e){}
+  gtag("consent", "default", {ad_storage:"granted", ad_user_data:"granted", ad_personalization:"granted", analytics_storage:"granted"});
+  gtag("consent", "default", {ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied", analytics_storage:"denied", region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"], wait_for_update:500});
+  try{ var c=localStorage.getItem("sh_consent"); if(c==="granted"||c==="denied"){ var s=c; gtag("consent", "update", {ad_storage:s, ad_user_data:s, ad_personalization:s, analytics_storage:s}); } }catch(e){}
   gtag("js", new Date());
   gtag("config", "G-MGJK95GCH7");
   gtag("config", "AW-18323127988");
@@ -43,7 +44,7 @@
 <link rel="preload" as="script" href="js/core.js?v=11">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=95">
+<link rel="stylesheet" href="css/styles.css?v=96">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -270,6 +271,6 @@
 <script src="js/i18n-en.js?v=23"></script>
 <script src="js/core.js?v=11"></script>
 <script src="js/cart.js?v=5"></script>
-<script src="js/consent.js?v=1" defer></script>
+<script src="js/consent.js?v=2" defer></script>
 </body>
 </html>
