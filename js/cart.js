@@ -282,12 +282,12 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const waUrl = 'https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(msg);
       const ref = shBookingRef();
       const items = cartGetItems(), tt = cartTotals();
-      cartTrack('begin_checkout', {
+      cartTrack('begin_checkout', Object.assign({
         value: Math.round((tt.subtotal - tt.discount) * 100) / 100,
         coupon: tt.promo || undefined,
         booking_ref: ref,
         items: Object.keys(items).filter(id=>CART_CATALOG[id]).map(id=>cartGaItem(id, items[id]))
-      });
+      }, shSourceParams()));
       gtag_report_conversion(waUrl, true, 'cart', ref);
       return;
     }

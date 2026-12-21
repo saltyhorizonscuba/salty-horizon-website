@@ -45,6 +45,7 @@
   function choose(v){
     write(v);
     apply(v);
+    try{ if (typeof window.shSourceConsentChanged === 'function') window.shSourceConsentChanged(); }catch(e){}
     close();
   }
 
