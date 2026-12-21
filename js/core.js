@@ -3,14 +3,100 @@
    ============================================================ */
 const WA_PHONE = '50687759641'; // WhatsApp number, international format
 
+/* ---------------- Visitor source ---------------- */
+// Two-letter code of where the visitor came from: GA Google Ads, MA Meta ads,
+// GO Google organic, GM Google Maps / Business Profile, IG Instagram,
+// FB Facebook, PA shared link, AU any other site, DI direct.
+// The FIRST known source is kept: 30 days in localStorage if the visitor accepted
+// cookies (sh_consent = granted), otherwise in sessionStorage for the visit only.
+// A direct visit never overwrites a known source. Nothing here is sent anywhere
+// by itself; the code only travels in the WhatsApp message and the GA4 events.
+const SH_SRC_KEY = 'sh_src';
+const SH_SRC_TTL = 30 * 24 * 3600 * 1000;
+function shStore(kind){ try{ return window[kind]; }catch(e){ return null; } }
+function shConsentGranted(){
+  try{ return localStorage.getItem('sh_consent') === 'granted'; }catch(e){ return false; }
+}
+function shReadSrc(kind){
+  try{
+    const raw = shStore(kind).getItem(SH_SRC_KEY);
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o || !/^[A-Z]{2}$/.test(o.c)) return null;
+    if(kind === 'localStorage' && (!o.t || Date.now() - o.t > SH_SRC_TTL)){ shStore(kind).removeItem(SH_SRC_KEY); return null; }
+    return o;
+  }catch(e){ return null; }
+}
+function shWriteSrc(kind, o){ try{ shStore(kind).setItem(SH_SRC_KEY, JSON.stringify(o)); }catch(e){} }
+function shClearSrc(kind){ try{ shStore(kind).removeItem(SH_SRC_KEY); }catch(e){} }
+function shClean(v){ return String(v || '').toLowerCase().replace(/[^a-z0-9_\-\. ]/g, '').slice(0, 60); }
+
+function shDetectSource(){
+  let q = new URLSearchParams('');
+  try{ q = new URLSearchParams(location.search); }catch(e){}
+  const us = shClean(q.get('utm_source')), um = shClean(q.get('utm_medium')), uc = shClean(q.get('utm_campaign'));
+  const utm = {};
+  if(us) utm.utm_source = us;
+  if(um) utm.utm_medium = um;
+  if(uc) utm.utm_campaign = uc;
+  let host = '';
+  try{ host = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''; }catch(e){}
+  const own = location.hostname.toLowerCase().replace(/^www\./, '');
+  if(host === own) host = '';                       // internal navigation: no information
+  const isHost = (re)=> re.test(host);
+  const paid = /^(cpc|ppc|paid|paid_social|paidsocial|ads?)$/.test(um);
+  let c = 'DI';
+  if(q.get('gclid') || q.get('gbraid') || q.get('wbraid')) c = 'GA';
+  else if(q.get('fbclid') || /^(facebook|fb|meta)$/.test(us) || (paid && /^(instagram|ig)$/.test(us))) c = 'MA';
+  else if(/^(gbp|maps|googlemaps|google_maps)$/.test(us)) c = 'GM';
+  else if(/^(instagram|ig)$/.test(us)) c = 'IG';
+  else if(um === 'share' || us === 'share' || q.has('share')) c = 'PA';
+  else if(host){
+    if(isHost(/^maps\.google\./)) c = 'GM';
+    else if(isHost(/(^|\.)google\./)) c = 'GO';
+    else if(isHost(/(^|\.)instagram\.com$/)) c = 'IG';
+    else if(isHost(/(^|\.)(facebook\.com|fb\.com|fb\.me)$/)) c = 'FB';
+    else c = 'AU';
+  }
+  return { c: c, utm: utm };
+}
+
+let SH_SOURCE = { c: 'DI', utm: {} };
+function shInitSource(){
+  try{
+    const det = shDetectSource();
+    const granted = shConsentGranted();
+    const local = shReadSrc('localStorage'), sess = shReadSrc('sessionStorage');
+    let cur = local || sess;                         // first known source wins
+    if(!cur && det.c !== 'DI') cur = { c: det.c, utm: det.utm, t: Date.now() };
+    if(cur){
+      if(granted){ shWriteSrc('localStorage', cur); shClearSrc('sessionStorage'); }
+      else { if(local){ shClearSrc('localStorage'); } shWriteSrc('sessionStorage', cur); }
+      SH_SOURCE = cur;
+    }
+  }catch(e){}
+}
+// Called by consent.js when the visitor makes a choice: move the saved source
+// to the matching storage (accepted: 30 days, declined: this visit only).
+function shSourceConsentChanged(){ shInitSource(); }
+function shSourceCode(){ return SH_SOURCE.c || 'DI'; }
+function shSourceParams(){
+  const o = { source_code: shSourceCode() };
+  const u = SH_SOURCE.utm || {};
+  ['utm_source','utm_medium','utm_campaign'].forEach(k=>{ if(u[k]) o[k] = u[k]; });
+  return o;
+}
+shInitSource();
+
 /* ---------------- Booking reference ---------------- */
 // A short code quoted in every WhatsApp message, also sent with the GA4 events,
 // so a conversation can be traced back to the visit (page, source) it came from.
+// Format: SH-<source code>-<4 characters>, e.g. SH-GA-K7Q2.
 function shBookingRef(){
   const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let out = '';
-  for(let i = 0; i < 5; i++) out += abc[Math.floor(Math.random() * abc.length)];
-  return 'SH-' + out;
+  for(let i = 0; i < 4; i++) out += abc[Math.floor(Math.random() * abc.length)];
+  return 'SH-' + shSourceCode() + '-' + out;
 }
 function shAddRef(url, ref){
   if(url.indexOf('https://wa.me/') !== 0) return url;
@@ -63,12 +149,12 @@ function gtag_report_conversion(url, openInNewTab, source, ref){
   });
   // Same click, also logged as a GA4 event (Ads' send_to above keeps it out of
   // GA4 otherwise) so WhatsApp engagement is visible by page/source in GA4.
-  gtag('event', 'whatsapp_click', {
+  gtag('event', 'whatsapp_click', Object.assign({
     'send_to': 'G-MGJK95GCH7',
     'link_url': url,
     'click_location': source || 'whatsapp',
     'booking_ref': ref
-  });
+  }, shSourceParams()));
   setTimeout(go, 1000);
   return false;
 }
