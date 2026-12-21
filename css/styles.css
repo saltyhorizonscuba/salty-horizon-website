@@ -1208,3 +1208,16 @@ main:focus{outline:0}
 }
 
 .faq-section-note p a{color:var(--sand);text-decoration:underline;text-underline-offset:2px}
+
+/* === Brand palette from the brand deck (2026-12-21) === */
+:root{
+  --navy:#083f5a; --deep:#0b5a80; --teal:#0b5a80;
+  --aqua:#ea4321; --aqua-bright:#ff7a3d;
+  --sand:#ff7a3d; --sand-deep:#e8601f;
+  --ink:#06293b;
+}
+/* main actions in the deck red-orange (a little darker so white text stays readable) */
+.btn:not(.btn--ghost):not(.btn--outline):not(.btn--wa){--bg:#d23a1b;--fg:#fff}
+/* deck lavender on two light sections of the homepage */
+#about,#faq{background:#caceff}
+.nav-book{background:#d23a1b !important;color:#fff !important}
