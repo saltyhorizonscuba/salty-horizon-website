@@ -91,12 +91,36 @@ shInitSource();
 /* ---------------- Booking reference ---------------- */
 // A short code quoted in every WhatsApp message, also sent with the GA4 events,
 // so a conversation can be traced back to the visit (page, source) it came from.
-// Format: SH-<source code>-<4 characters>, e.g. SH-GA-K7Q2.
-function shBookingRef(){
+// Format: SH-<source code>-<button code>-<4 characters>, e.g. SH-GA-BU-K7Q2.
+// Keep the source code right after "SH-": a Make formula reads those two letters.
+// Button codes: CA cart, BU floating bubble, CT contact section, PP page footer;
+// for links inside the text, the code of the page: AC home, EX experiences,
+// PL diving / snorkeling pages, CO PADI courses, CH charters, FQ FAQ, BL blog
+// (OT: any other page, e.g. Our Story, Privacy).
+function shPageCode(){
+  const p = location.pathname.replace(/^\/(fr|es)(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/+$/, '');
+  if(p === '' || p === '/index') return 'AC';
+  if(p === '/blog' || p.indexOf('/blog/') === 0) return 'BL';
+  if(p === '/experiences') return 'EX';
+  if(p === '/padi-courses') return 'CO';
+  if(p === '/private-charters') return 'CH';
+  if(p === '/scuba-diving-tamarindo-faq') return 'FQ';
+  if(/^\/(catalina-islands-diving|bat-islands-diving|fun-dive-catalina-islands|fun-dive-bat-islands|discover-scuba-diving|intro-to-scuba-diving|snorkeling-tamarindo)$/.test(p)) return 'PL';
+  return 'OT';
+}
+function shButtonCode(el){
+  if(el && el.closest){
+    if(el.closest('.fab')) return 'BU';
+    if(el.closest('#contact')) return 'CT';
+    if(el.closest('footer')) return 'PP';
+  }
+  return shPageCode();
+}
+function shBookingRef(btn){
   const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let out = '';
   for(let i = 0; i < 4; i++) out += abc[Math.floor(Math.random() * abc.length)];
-  return 'SH-' + shSourceCode() + '-' + out;
+  return 'SH-' + shSourceCode() + '-' + (btn || shPageCode()) + '-' + out;
 }
 function shAddRef(url, ref){
   if(url.indexOf('https://wa.me/') !== 0) return url;
@@ -123,8 +147,9 @@ function shTrapFocus(box, e){
 // Fires a Google Ads conversion event, then redirects to `url`. If gtag.js
 // didn't load (ad blockers, network) or its callback never fires, a short
 // timeout still lets the user through: a lost conversion beats a dead link.
-function gtag_report_conversion(url, openInNewTab, source, ref){
-  ref = ref || shBookingRef();
+function gtag_report_conversion(url, openInNewTab, source, ref, btn){
+  btn = btn || shPageCode();
+  ref = ref || shBookingRef(btn);
   url = shAddRef(url, ref);
   let navigated = false;
   // Open the tab synchronously, while still inside the click handler, so
@@ -153,7 +178,8 @@ function gtag_report_conversion(url, openInNewTab, source, ref){
     'send_to': 'G-MGJK95GCH7',
     'link_url': url,
     'click_location': source || 'whatsapp',
-    'booking_ref': ref
+    'booking_ref': ref,
+    'button_code': btn
   }, shSourceParams()));
   setTimeout(go, 1000);
   return false;
@@ -299,7 +325,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const a = e.target.closest('a[href^="https://wa.me/"]');
     if(!a) return;
     e.preventDefault();
-    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : 'inline_link');
+    gtag_report_conversion(a.href, a.target === '_blank', a.closest('.fab') ? 'floating_button' : 'inline_link', null, shButtonCode(a));
   });
 
   // generic "book this experience" links: prefill select + scroll
