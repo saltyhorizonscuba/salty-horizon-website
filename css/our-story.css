@@ -72,7 +72,7 @@
 .story-map__bubble[data-pin].is-active circle:first-child{fill-opacity:.9;stroke:#fff;stroke-width:3}
 .story-map__bubble[data-pin]:focus-visible circle:first-child{stroke:var(--sand);stroke-width:3}
 .atlas__panel{position:relative;width:min(100%,560px);background:#fff;color:var(--text);border-radius:var(--radius);padding:1.6rem 1.7rem 1.5rem;box-shadow:var(--shadow);min-height:11.5rem}
-.atlas__count{font-family:var(--font-display);font-size:.7rem;letter-spacing:.18em;color:var(--aqua);font-weight:700}
+.atlas__count{font-family:var(--font-display);font-size:.7rem;letter-spacing:.18em;color:var(--teal);font-weight:700}
 .atlas__panel h3{font-size:clamp(1.35rem,2.4vw,1.8rem);color:var(--ink);margin:.35rem 0 .1rem}
 .atlas__sea{display:block;font-family:var(--font-display);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.7rem}
 .atlas__panel p{font-size:1rem;line-height:1.55;color:var(--text);margin:0;max-width:34ch}
