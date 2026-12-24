@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(sendBtn.disabled || Object.keys(cartGetItems()).length === 0) return;
       const msg = cartBuildMessage(cartGetForm());
       const waUrl = 'https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(msg);
-      const ref = shBookingRef();
+      const ref = shBookingRef('CA');
       const items = cartGetItems(), tt = cartTotals();
       cartTrack('begin_checkout', Object.assign({
         value: Math.round((tt.subtotal - tt.discount) * 100) / 100,
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         booking_ref: ref,
         items: Object.keys(items).filter(id=>CART_CATALOG[id]).map(id=>cartGaItem(id, items[id]))
       }, shSourceParams()));
-      gtag_report_conversion(waUrl, true, 'cart', ref);
+      gtag_report_conversion(waUrl, true, 'cart', ref, 'CA');
       return;
     }
   });
