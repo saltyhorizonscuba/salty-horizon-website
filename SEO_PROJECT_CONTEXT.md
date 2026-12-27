@@ -61,7 +61,7 @@ Document de référence factuel pour le sous-agent `head-of-seo-geo`. Toute info
 | `snorkeling-tamarindo.html` | `/snorkeling-tamarindo.html` | Produit : snorkeling privé guidé, tous niveaux | `WebPage`, `Offer`, `BreadcrumbList` | $90 |
 | `catalina-islands-diving.html` | `/catalina-islands-diving.html` | Guide informatif Las Catalinas (géographie, saisonnalité, espèces) — renvoie vers `fun-dive-catalina-islands.html` pour réserver | `WebPage`, `BreadcrumbList`, `FAQPage` (6 Q/R) | — |
 | `bat-islands-diving.html` | `/bat-islands-diving.html` | Guide informatif Bat Islands (statut de protection, sécurité, saisonnalité) — renvoie vers `fun-dive-bat-islands.html` pour réserver | `WebPage`, `BreadcrumbList`, `FAQPage` (7 Q/R) | — |
-| `padi-courses.html` | `/padi-courses.html` | Cours PADI Open Water ($540) et Advanced Open Water ($500), programme jour par jour | `Course`×2 (avec `offers` intégrées), `BreadcrumbList` | $540 / $500 |
+| `padi-courses.html` | `/padi-courses.html` | Cours PADI Open Water ($590) et Advanced Open Water ($550), programme jour par jour | `Course`×2 (avec `offers` intégrées), `BreadcrumbList` | $590 / $550 |
 | `private-charters.html` | `/private-charters.html` | Charters privés à bord du catamaran partenaire Playgrounds (plongée, snorkeling, paddle, e-foil, jet ski, observation des baleines, surf) | `WebPage`, `BreadcrumbList` | — |
 | `scuba-diving-tamarindo-faq.html` | `/scuba-diving-tamarindo-faq.html` | FAQ de 45 questions, 11 sections (table des matières ancrée) | `WebPage`, `BreadcrumbList`, `FAQPage` (45 Q/R) | — |
 
@@ -81,8 +81,8 @@ Toutes les URLs canoniques/hreflang/sitemap utilisent l'extension `.html` de fa�
 - Fun Dive Las Catalinas : dès $140 (était $130 avant le 2026-07-31)
 - Fun Dive Bat Islands : sur devis (« Contact us »), inchangé
 - Snorkeling privé : dès $90 (était $80 avant le 2026-07-31)
-- PADI Open Water Diver : dès $540 (3 jours), inchangé
-- PADI Advanced Open Water Diver : dès $500 (2-3 jours selon la FAQ), inchangé
+- PADI Open Water Diver : dès $590 (3 jours)
+- PADI Advanced Open Water Diver : dès $550 (2-3 jours selon la FAQ)
 
 ## 4. Métadonnées & schéma structuré (JSON-LD)
 
