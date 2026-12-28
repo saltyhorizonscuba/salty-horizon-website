@@ -15,7 +15,11 @@ const SH_SRC_KEY = 'sh_src';
 const SH_SRC_TTL = 30 * 24 * 3600 * 1000;
 function shStore(kind){ try{ return window[kind]; }catch(e){ return null; } }
 function shConsentGranted(){
-  try{ return localStorage.getItem('sh_consent') === 'granted'; }catch(e){ return false; }
+  try{
+    const v = localStorage.getItem('sh_consent');
+    // No choice yet: granted where no banner is required (flag set by consent.js).
+    return v ? v === 'granted' : window.shConsentRequired === false;
+  }catch(e){ return false; }
 }
 function shReadSrc(kind){
   try{

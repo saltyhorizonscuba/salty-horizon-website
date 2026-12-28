@@ -1,7 +1,8 @@
 /* Cookie consent (Google Consent Mode v2) + click-to-load Google Map.
    The gtag snippet in each page <head> grants consent by default, except in the EU/EEA,
    UK and Switzerland (Consent Mode "region") where it is denied; it also restores a previous choice.
-   This file shows the banner, stores the choice
+   This file shows the banner only to visitors whose time zone is in those countries
+   (no geolocation request; the footer link opens it for anyone), stores the choice
    and sends the update to Google. Nothing here is loaded from a third party. */
 (function(){
   'use strict';
@@ -22,6 +23,14 @@
     }
   };
   var T = TXT[L] || TXT.en;
+
+  // Time zones of the EU/EEA, UK and Switzerland. Unknown time zone: show the banner.
+  var ZONES = /^(Europe\/(Amsterdam|Athens|Belfast|Berlin|Bratislava|Brussels|Bucharest|Budapest|Busingen|Copenhagen|Dublin|Helsinki|Lisbon|Ljubljana|London|Luxembourg|Madrid|Malta|Mariehamn|Nicosia|Oslo|Paris|Prague|Riga|Rome|Sofia|Stockholm|Tallinn|Vaduz|Vienna|Vilnius|Warsaw|Zagreb|Zurich)|Atlantic\/(Azores|Canary|Madeira|Reykjavik)|Asia\/(Famagusta|Nicosia)|Africa\/Ceuta|Arctic\/Longyearbyen)$/;
+  function consentRequired(){
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; return !z || ZONES.test(z); }
+    catch (e) { return true; }
+  }
+  window.shConsentRequired = consentRequired();
 
   function read(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function write(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -74,7 +83,9 @@
     document.body.appendChild(banner);
   }
 
-  if (!read()) show();
+  if (!read() && window.shConsentRequired) show();
+  // Outside those countries cookies are on by default: let core.js keep the visitor source.
+  try{ if(typeof window.shSourceConsentChanged === 'function') window.shSourceConsentChanged(); }catch(e){}
 
   document.addEventListener('click', function(e){
     var s = e.target.closest && e.target.closest('[data-cookie-settings]');
